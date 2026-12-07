@@ -39,7 +39,7 @@
     "tags": ["didactique", "illustration"],
     "details": ["dessin", "narration", "didactique", "numérique et arts plastiques", "milieu associatif"],
     "description": "Encadrement et création de plusieurs ateliers pédagogiques de façon hebdomadaire depuis 2024. Les Ateliers Geeks sont une association qui organise des cours créatifs liés à la culture numérique pour un public de 6 à 18 ans.",
-    "lien": "https://www.ateliersgeeks.com/",
+    "collaborations": [{ "nom": "Ateliers Geeks", "lien": "https://www.ateliersgeeks.com/" }],
     "images": ["01.webp", "02.webp", "03.webp", "04.webp"],
     "en": {
       "titre": "Ateliers Geeks",
