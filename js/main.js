@@ -1,0 +1,542 @@
+const PAGE_ACCUEIL = "index.html";
+const PAGE_PROJET = "projet.html";
+const TAGS_EN = { "identité": "identity", "édition": "publishing", "didactique": "teaching" };
+
+const header = document.querySelector("header");
+const ecranEtroit = matchMedia("(max-width: 1024px)");
+const ecranCarrousel = matchMedia("(min-width: 1025px) and (not (max-aspect-ratio: 1/1))");
+const sansAnimation = matchMedia("(prefers-reduced-motion: reduce)");
+const estAccueil = Boolean(document.getElementById("liste-projets"));
+const estProjet = Boolean(document.getElementById("projet"));
+const avecCartes = Boolean(document.querySelector(".carte-projet, .cartes"));
+
+let langue = lireReglage("langue") === "en" ? "en" : "fr";
+let projets = [];
+let miniatures = {};
+let tagActif = new URLSearchParams(location.search).get("tag");
+let redessinerNavProjets = null;
+const defilements = new WeakMap();
+const ajusterImagesBientot = parImage(ajusterImages);
+
+initialiserGrille();
+initialiserLangue();
+creerBarrePage();
+marquerPageActuelle();
+ecranEtroit.addEventListener("change", marquerPageActuelle);
+if (avecCartes) addEventListener("resize", ajusterImagesBientot);
+addEventListener("pageshow", evenement => {
+  if (evenement.persisted) redessinerNavProjets?.();
+});
+
+Promise.all([
+  fetch("projets.json").then(reponse => reponse.json()),
+  avecCartes ? fetch("figures/miniatures.json").then(reponse => reponse.json()).catch(() => ({})) : {},
+])
+  .then(([donnees, dimensions]) => {
+    projets = donnees;
+    miniatures = dimensions;
+    projets.forEach(projet => {
+      if (projet.en?.annee) TAGS_EN[projet.annee] = projet.en.annee;
+    });
+    afficherPage();
+  })
+  .catch(erreur => console.error("Impossible de charger les projets :", erreur));
+
+function afficherPage() {
+  if (estAccueil) {
+    document.getElementById("liste-projets").replaceChildren(...projets.map(creerCarte));
+    afficherTags();
+  }
+  if (estProjet) afficherProjet();
+  else afficherNavProjets(-1);
+  accorderTitres();
+}
+
+
+function lireReglage(cle) {
+  try { return localStorage.getItem(cle); } catch { return null; }
+}
+
+function ecrireReglage(cle, valeur) {
+  try { localStorage.setItem(cle, valeur); } catch {}
+}
+
+function nomPage(chemin) {
+  return chemin.replace(/\/$/, "/index.html").split("/").pop();
+}
+
+function lienProjet(projet) {
+  return `${PAGE_PROJET}?id=${encodeURIComponent(projet.id)}`;
+}
+
+function texte(projet, champ) {
+  return (langue === "en" && projet.en?.[champ]) || projet[champ];
+}
+
+function nomTag(tag) {
+  return langue === "en" ? TAGS_EN[tag] || tag : tag;
+}
+
+function tagsDuProjet(projet) {
+  return [...projet.tags, projet.annee];
+}
+
+function lienExterne(adresse, nom) {
+  const lien = document.createElement("a");
+  lien.href = adresse;
+  lien.target = "_blank";
+  lien.rel = "noopener";
+  lien.textContent = nom;
+  return lien;
+}
+
+function parImage(fonction) {
+  let prevu = false;
+  return () => {
+    if (prevu) return;
+    prevu = true;
+    requestAnimationFrame(() => {
+      prevu = false;
+      fonction();
+    });
+  };
+}
+
+function defilerVers(element, sens, arrivee, instantane = false) {
+  cancelAnimationFrame(defilements.get(element));
+  if (instantane || sansAnimation.matches) {
+    element[sens] = arrivee;
+    return;
+  }
+  const depart = element[sens];
+  let debut = null;
+  const etape = temps => {
+    debut ??= temps;
+    const avancee = Math.min(1, (temps - debut) / 200);
+    element[sens] = depart + (arrivee - depart) * avancee;
+    if (avancee < 1) defilements.set(element, requestAnimationFrame(etape));
+  };
+  defilements.set(element, requestAnimationFrame(etape));
+}
+
+
+function initialiserGrille() {
+  const bouton = document.getElementById("bouton-grille");
+  if (!bouton) return;
+  const calque = document.createElement("div");
+  calque.id = "grille";
+  document.body.append(calque);
+  const afficher = visible => {
+    document.documentElement.classList.toggle("grille-visible", visible);
+    bouton.classList.toggle("actif", visible);
+  };
+  bouton.addEventListener("click", () => {
+    const visible = !bouton.classList.contains("actif");
+    afficher(visible);
+    ecrireReglage("grille", visible ? "oui" : "");
+  });
+  afficher(lireReglage("grille") === "oui");
+}
+
+function initialiserLangue() {
+  document.querySelectorAll("[data-en]").forEach(element => {
+    element.dataset.fr = element.textContent;
+  });
+  header.querySelectorAll("[data-langue]").forEach(bouton => {
+    bouton.addEventListener("click", () => {
+      if (bouton.dataset.langue === langue) return;
+      langue = bouton.dataset.langue;
+      ecrireReglage("langue", langue);
+      appliquerLangue();
+      if (projets.length) afficherPage();
+    });
+  });
+  appliquerLangue();
+}
+
+function appliquerLangue() {
+  document.documentElement.lang = langue;
+  document.querySelectorAll("[data-en]").forEach(element => {
+    element.textContent = element.dataset[langue];
+  });
+  header.querySelectorAll("[data-langue]").forEach(bouton => {
+    bouton.classList.toggle("actif", bouton.dataset.langue === langue);
+  });
+  accorderTitres();
+}
+
+function accorderTitres() {
+  document.querySelectorAll(".partie > h2").forEach(titre => {
+    if (!titre.dataset.en) titre.dataset.pluriel ??= titre.textContent;
+    const pluriel = titre.dataset.en ? titre.dataset[langue] : titre.dataset.pluriel;
+    const liste = titre.nextElementSibling;
+    const seul = !liste?.nextElementSibling && liste?.matches("ul, .liste-tags, .cartes")
+      && [...liste.children].filter(element => !element.hidden).length === 1;
+    titre.textContent = seul ? pluriel.replace(/s$/, "") : pluriel;
+  });
+}
+
+
+function marquerPageActuelle() {
+  const actuelle = !estProjet ? nomPage(location.pathname) : ecranEtroit.matches ? PAGE_ACCUEIL : null;
+  header.querySelectorAll("nav > a").forEach(lien => {
+    lien.classList.toggle("actuel", nomPage(lien.pathname) === actuelle);
+  });
+}
+
+function afficherNavProjets(index) {
+  const nav = header.querySelector(".nav-projets");
+  header.classList.remove("transition");
+  header.querySelectorAll("nav > a").forEach(lien => {
+    lien.className = "bouton";
+    lien.removeAttribute("style");
+    lien.removeAttribute("aria-current");
+  });
+  marquerPageActuelle();
+
+  const actuel = index === -1 ? null : nav.querySelector(".actuel, .partant");
+  if (actuel) {
+    actuel.className = "bouton actuel";
+    actuel.setAttribute("aria-current", "page");
+    actuel.removeAttribute("style");
+    actuel.querySelector("span").textContent = texte(projets[index], "titre");
+  }
+  nav.querySelectorAll(":scope > :not(.actuel)").forEach(bouton => bouton.remove());
+
+  projets.forEach((projet, i) => {
+    if (i === index) return;
+    const bouton = document.createElement("a");
+    const titre = document.createElement("span");
+    bouton.className = "bouton";
+    bouton.href = lienProjet(projet);
+    bouton.title = titre.textContent = texte(projet, "titre");
+    bouton.append(titre);
+    if (actuel && i < index) actuel.before(bouton);
+    else nav.append(bouton);
+  });
+
+  redessinerNavProjets = () => afficherNavProjets(index);
+}
+
+document.addEventListener("click", evenement => {
+  const lien = evenement.target.closest("a[href]");
+  if (!lien || evenement.defaultPrevented || evenement.button !== 0) return;
+  if (evenement.metaKey || evenement.ctrlKey || evenement.shiftKey || evenement.altKey) return;
+  if (lien.target || lien.origin !== location.origin || sansAnimation.matches) return;
+  if (header.classList.contains("transition")) {
+    evenement.preventDefault();
+    return;
+  }
+  const actuel = header.querySelector(".nav-projets > .actuel, nav > .actuel");
+  const cible = boutonDuHeader(lien);
+  if (!actuel || !cible || cible === actuel || !cible.getBoundingClientRect().width) return;
+  evenement.preventDefault();
+  transitionHeader(actuel, cible, lien.href);
+});
+
+function boutonDuHeader(lien) {
+  const page = nomPage(lien.pathname);
+  if (page === PAGE_PROJET) {
+    const id = new URLSearchParams(lien.search).get("id");
+    return [...header.querySelectorAll(".nav-projets > [href]")]
+      .find(bouton => new URLSearchParams(bouton.search).get("id") === id);
+  }
+  return [...header.querySelectorAll("nav > a")].find(bouton => nomPage(bouton.pathname) === page);
+}
+
+function transitionHeader(actuel, cible, adresse) {
+  const largeur = actuel.getBoundingClientRect().width;
+  const classes = actuel.className;
+  actuel.className = "bouton";
+  const reduite = actuel.getBoundingClientRect().width;
+  actuel.className = classes;
+  const depart = cible.getBoundingClientRect().width;
+
+  cible.removeAttribute("title");
+  actuel.style.width = `${largeur}px`;
+  cible.style.width = `${depart}px`;
+  header.classList.add("transition");
+  header.offsetWidth;
+
+  actuel.className = "bouton partant";
+  actuel.removeAttribute("aria-current");
+  cible.className = "bouton arrivant";
+  cible.setAttribute("aria-current", "page");
+  actuel.style.width = `${reduite}px`;
+  cible.style.width = `${depart + largeur - reduite}px`;
+
+  let parti = false;
+  const partir = () => {
+    if (parti) return;
+    parti = true;
+    location.href = adresse;
+  };
+  cible.addEventListener("transitionend", e => { if (e.propertyName === "width") partir(); });
+  setTimeout(partir, 600);
+}
+
+
+function creerBarrePage() {
+  const barre = document.createElement("div");
+  const curseur = document.createElement("div");
+  const page = document.scrollingElement;
+  barre.id = "barre-page";
+  barre.setAttribute("aria-hidden", "true");
+  curseur.className = "curseur";
+  barre.append(curseur);
+  document.body.append(barre);
+
+  const course = () => Math.max(0, page.scrollHeight - page.clientHeight);
+  const defilementPour = haut => {
+    const libre = barre.clientHeight - curseur.offsetHeight;
+    return Math.max(0, Math.min(1, libre > 0 ? haut / libre : 0)) * course();
+  };
+
+  const mettreAJour = parImage(() => {
+    const c = course();
+    barre.hidden = c <= 0;
+    barre.style.setProperty("--rapport", page.clientHeight / page.scrollHeight);
+    barre.style.setProperty("--position", c > 0 ? page.scrollTop / c : 0);
+    document.documentElement.classList.toggle("contenu-dessous", page.scrollTop < c - 1);
+  });
+
+  barre.addEventListener("pointerdown", evenement => {
+    evenement.preventDefault();
+    barre.setPointerCapture(evenement.pointerId);
+    const haut = barre.getBoundingClientRect().top;
+    const cadre = curseur.getBoundingClientRect();
+    const depart = evenement.clientY;
+    const surCurseur = depart >= cadre.top && depart <= cadre.bottom;
+    const prise = surCurseur ? depart - cadre.top : cadre.height / 2;
+    if (!surCurseur) defilerVers(page, "scrollTop", defilementPour(depart - haut - prise));
+    let glisse = surCurseur;
+    const suivre = e => {
+      glisse ||= Math.abs(e.clientY - depart) >= barre.clientWidth;
+      if (glisse) defilerVers(page, "scrollTop", defilementPour(e.clientY - haut - prise), true);
+    };
+    barre.addEventListener("pointermove", suivre);
+    barre.addEventListener("pointerup", () => barre.removeEventListener("pointermove", suivre), { once: true });
+  });
+
+  addEventListener("scroll", mettreAJour, { passive: true });
+  addEventListener("resize", mettreAJour);
+  new ResizeObserver(mettreAJour).observe(document.body);
+  mettreAJour();
+}
+
+
+function creerCarte(projet) {
+  const carte = document.createElement("a");
+  carte.className = "carte-projet";
+  carte.dataset.tags = tagsDuProjet(projet).join("|");
+  remplirCarte(carte, projet);
+  return carte;
+}
+
+function remplirCarte(carte, projet) {
+  const titre = texte(projet, "titre");
+  const h3 = document.createElement("h3");
+  const bande = document.createElement("div");
+  carte.href = lienProjet(projet);
+  h3.textContent = titre;
+  bande.className = "carte-images";
+  bande.append(...projet.images.map((fichier, i) => {
+    const image = document.createElement("img");
+    const dimensions = miniatures[`${projet.id}/${fichier}`];
+    image.loading = "lazy";
+    image.dataset.alt = `${titre}, image ${i + 1}`;
+    if (dimensions) {
+      image.dataset.src = `figures/${projet.id}/petites/${fichier}`;
+      [image.width, image.height] = dimensions;
+      image.style.aspectRatio = `${dimensions[0]} / ${dimensions[1]}`;
+    } else {
+      image.dataset.src = `figures/${projet.id}/${fichier}`;
+      image.addEventListener("load", ajusterImagesBientot);
+    }
+    return image;
+  }));
+  carte.replaceChildren(h3, bande);
+}
+
+function ajusterImages() {
+  const bandes = [...document.querySelectorAll(".carte-images")]
+    .filter(bande => bande.getClientRects().length)
+    .map(bande => ({ bande, images: [...bande.children] }));
+  bandes.forEach(({ images }) => images.forEach(image => { image.hidden = false; }));
+  bandes
+    .flatMap(({ bande, images }) => {
+      const fin = bande.getBoundingClientRect().right;
+      const dehors = images.findIndex(image => image.getBoundingClientRect().right > fin + 0.5);
+      return dehors >= 0 ? images.slice(dehors) : [];
+    })
+    .forEach(image => { image.hidden = true; });
+  bandes.forEach(({ images }) => images.forEach(image => {
+    if (!image.hidden && !image.src) {
+      image.alt = image.dataset.alt;
+      image.src = image.dataset.src;
+    }
+  }));
+}
+
+
+function afficherTags() {
+  const categories = [...new Set(projets.flatMap(projet => projet.tags))].sort();
+  const annees = [...new Set(projets.map(projet => projet.annee))]
+    .sort((a, b) => b.replace(/\D/g, "") - a.replace(/\D/g, ""));
+  const tags = [...categories, ...annees];
+
+  document.getElementById("liste-tags").replaceChildren(...tags.map(tag => {
+    const bouton = document.createElement("button");
+    bouton.type = "button";
+    bouton.className = "bouton";
+    bouton.dataset.tag = tag;
+    bouton.textContent = nomTag(tag);
+    bouton.addEventListener("click", () => filtrer(tag === tagActif ? null : tag));
+    return bouton;
+  }));
+
+  filtrer(tags.includes(tagActif) ? tagActif : null);
+}
+
+function filtrer(tag) {
+  tagActif = tag;
+  document.querySelectorAll("#liste-projets > .carte-projet").forEach(carte => {
+    carte.hidden = tag !== null && !carte.dataset.tags.split("|").includes(tag);
+  });
+  document.querySelectorAll("#liste-tags > .bouton").forEach(bouton => {
+    bouton.classList.toggle("actif", bouton.dataset.tag === tag);
+  });
+  ajusterImagesBientot();
+  accorderTitres();
+}
+
+
+function afficherProjet() {
+  const id = new URLSearchParams(location.search).get("id");
+  const index = Math.max(0, projets.findIndex(projet => projet.id === id));
+  const projet = projets[index];
+  const titre = texte(projet, "titre");
+  const description = texte(projet, "description");
+
+  document.title = `${titre} — Sami Jemli`;
+  document.querySelector('meta[name="description"]').content = description;
+  document.getElementById("titre-projet").textContent = titre;
+  document.getElementById("description").textContent = description;
+
+  document.getElementById("tags-projet").replaceChildren(...tagsDuProjet(projet).map(tag => {
+    const lien = document.createElement("a");
+    lien.className = "bouton";
+    lien.href = `${PAGE_ACCUEIL}?tag=${encodeURIComponent(tag)}#tags`;
+    lien.textContent = nomTag(tag);
+    return lien;
+  }));
+
+  ["collaborations", "stages"].forEach(champ => {
+    const lignes = projet[champ] || [];
+    document.getElementById(champ).hidden = !lignes.length;
+    document.getElementById(`${champ}-projet`).replaceChildren(...lignes.map(ligne => {
+      const element = document.createElement("li");
+      [ligne].flat().forEach((personne, i) => {
+        if (i) element.append(" + ");
+        element.append(personne.lien ? lienExterne(personne.lien, personne.nom) : personne.nom);
+      });
+      return element;
+    }));
+  });
+
+  const liens = [projet.lien || []].flat();
+  document.getElementById("liens").hidden = !liens.length;
+  document.getElementById("liens-projet").replaceChildren(...liens.map(adresse => {
+    const element = document.createElement("li");
+    element.append(lienExterne(adresse, new URL(adresse).hostname.replace(/^www\./, "")));
+    return element;
+  }));
+
+  if (!document.querySelector("#galerie img")) afficherGalerie(projet);
+  afficherNavProjets(index);
+  remplirCarte(document.querySelector("#autre-projet .carte-projet"), projets[(index + 1) % projets.length]);
+  ajusterImages();
+}
+
+function afficherGalerie(projet) {
+  const galerie = document.getElementById("galerie");
+  const carrousel = document.getElementById("carrousel");
+  const images = projet.images.map((fichier, i) => {
+    const image = document.createElement("img");
+    image.src = `figures/${projet.id}/${fichier}`;
+    image.alt = `${projet.titre}, image ${i + 1}`;
+    return image;
+  });
+  galerie.replaceChildren(...images);
+  if (!images.length) return;
+
+  const arrets = () => {
+    const course = Math.max(0, galerie.scrollWidth - galerie.clientWidth);
+    const cadre = galerie.getBoundingClientRect();
+    const milieu = cadre.left + cadre.width / 2;
+    return images.map((image, i) => {
+      if (i === 0) return 0;
+      const r = image.getBoundingClientRect();
+      return Math.max(0, Math.min(course, galerie.scrollLeft + r.left + r.width / 2 - milieu));
+    });
+  };
+  const actuelle = () => {
+    const ecarts = arrets().map(p => Math.abs(p - galerie.scrollLeft));
+    return ecarts.indexOf(Math.min(...ecarts));
+  };
+  const allerA = i => defilerVers(galerie, "scrollLeft", arrets()[i]);
+
+  const saucisses = images.map((_, i) => {
+    const saucisse = document.createElement("button");
+    saucisse.type = "button";
+    saucisse.tabIndex = -1;
+    saucisse.className = "saucisse";
+    saucisse.addEventListener("click", () => allerA(i));
+    return saucisse;
+  });
+  const rangee = document.getElementById("saucisses-galerie");
+  rangee.replaceChildren(...saucisses);
+  rangee.hidden = images.length < 2;
+  const allumer = parImage(() => {
+    const i = actuelle();
+    saucisses.forEach((saucisse, j) => saucisse.classList.toggle("actuelle", j === i));
+  });
+
+  const placer = parImage(() => {
+    carrousel.style.setProperty("--carrousel-haut", `${carrousel.getBoundingClientRect().top + scrollY}px`);
+  });
+
+  const ajusterFin = parImage(() => {
+    galerie.style.paddingRight = "";
+    if (!ecranCarrousel.matches) return;
+    const marge = parseFloat(getComputedStyle(galerie).paddingRight);
+    const derniere = images.at(-1).getBoundingClientRect().width;
+    galerie.style.paddingRight = `${Math.max(marge, (galerie.clientWidth - derniere) / 2)}px`;
+  });
+
+  const sensDuClic = evenement => {
+    const cadre = galerie.getBoundingClientRect();
+    return evenement.clientX < cadre.left + cadre.width / 2 ? -1 : 1;
+  };
+
+  galerie.addEventListener("scroll", allumer, { passive: true });
+  galerie.addEventListener("click", evenement => {
+    if (ecranCarrousel.matches) allerA((actuelle() + sensDuClic(evenement) + images.length) % images.length);
+  });
+  galerie.addEventListener("pointermove", evenement => {
+    const sens = sensDuClic(evenement);
+    galerie.classList.toggle("vers-gauche", sens < 0);
+    galerie.classList.toggle("vers-droite", sens > 0);
+  });
+  images.at(-1).addEventListener("load", ajusterFin);
+  ecranCarrousel.addEventListener("change", ajusterFin);
+  addEventListener("resize", () => {
+    allumer();
+    placer();
+    ajusterFin();
+  });
+  new ResizeObserver(placer).observe(document.getElementById("titre-projet"));
+  allumer();
+  placer();
+  ajusterFin();
+}

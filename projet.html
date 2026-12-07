@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projet — Sami Jemli</title>
+  <meta name="description" content="Portfolio de Sami Jemli, graphiste et intégrateur web basé à Paris : identité visuelle, édition, web et ateliers pédagogiques.">
+  <meta name="author" content="Sami Jemli">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/projet.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <header>
+    <nav>
+      <a class="bouton" href="index.html">Sami Jemli</a>
+      <div class="nav-projets">
+        <a class="bouton actuel" aria-current="page"><span></span></a>
+      </div>
+      <a class="bouton" href="informations.html" data-en="Info">Infos</a>
+    </nav>
+    <div class="langues">
+      <button type="button" class="bouton" id="bouton-grille" data-en="Grid">Grille</button>
+      <button type="button" class="bouton" data-langue="fr">fr</button>
+      <button type="button" class="bouton" data-langue="en">en</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="projet">
+      <h1 id="titre-projet"></h1>
+
+      <div class="partie">
+        <h2 data-en="Gallery">Galerie</h2>
+        <div id="carrousel">
+          <div id="galerie"></div>
+          <div id="saucisses-galerie" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <div class="partie">
+        <h2>Tags</h2>
+        <div class="liste-tags" id="tags-projet"></div>
+      </div>
+
+      <div class="partie">
+        <h2>Description</h2>
+        <p class="texte" id="description"></p>
+      </div>
+
+      <div class="partie" id="collaborations" hidden>
+        <h2>Collaboration</h2>
+        <ul class="texte" id="collaborations-projet"></ul>
+      </div>
+
+      <div class="partie" id="stages" hidden>
+        <h2 data-en="Internship">Stage</h2>
+        <ul class="texte" id="stages-projet"></ul>
+      </div>
+
+      <div class="partie" id="liens" hidden>
+        <h2 data-en="Link">Lien</h2>
+        <ul class="texte" id="liens-projet"></ul>
+      </div>
+    </section>
+
+    <section id="autre-projet">
+      <h2 data-en="See another project">Voir un autre projet</h2>
+      <a class="carte-projet" href="#"></a>
+    </section>
+  </main>
+</body>
+</html>

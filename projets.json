@@ -1,0 +1,144 @@
+[
+  {
+    "id": "calendrier_conservatoire",
+    "titre": "Calendrier du Conservatoire d'espaces naturels d'Alsace",
+    "annee": "2025",
+    "tags": ["identité", "édition"],
+    "details": ["identité", "édition", "préparation de fichiers", "impression offset", "Photoshop", "InDesign", "Illustrator"],
+    "description": "Conception et réalisation du programme des activités 2026 du Conservatoire d'espaces naturels d'Alsace. Les publics ciblés sont les membres et les nouveaux adhérents de l'association. La mise en forme utilise des pictogrammes reprenant des éléments naturels.",
+    "collaborations": [{ "nom": "Iona Sagnelonge" }],
+    "images": ["01.webp", "02.webp", "03.webp", "04.webp", "05.webp"],
+    "en": {
+      "titre": "Calendar for the Conservatoire d'espaces naturels d'Alsace",
+      "annee": "2025",
+      "details": ["identity", "publishing", "file preparation", "offset printing", "Photoshop", "InDesign", "Illustrator"],
+      "description": "Design and production of the 2026 activity programme of the Conservatoire d'espaces naturels d'Alsace. It is aimed at the association's members and new members. The layout uses pictograms based on natural elements."
+    }
+  },
+  {
+    "id": "site_cgt",
+    "titre": "Site pour la CGT Spectacle",
+    "annee": "2026",
+    "tags": ["identité", "web"],
+    "details": ["design graphique", "identité visuelle", "intégration web", "Figma", "HTML", "CSS", "JavaScript", "CMS Kirby", "web"],
+    "description": "Conception et développement du site web de la CGT Spectacle. Les publics ciblés sont les membres et nouveaux adhérents du syndicat. La mise en forme reprend des éléments historiques de la charte graphique de la CGT.",
+    "collaborations": [{ "nom": "Quentin Astié", "lien": "https://quentinastie.space/" }],
+    "lien": "https://cgtspectacle.com/",
+    "images": ["01.webp", "02.webp", "03.webp", "04.webp", "05.webp", "06.webp"],
+    "en": {
+      "titre": "Website for CGT Spectacle",
+      "annee": "2026",
+      "details": ["graphic design", "visual identity", "web integration", "Figma", "HTML", "CSS", "JavaScript", "Kirby CMS", "web"],
+      "description": "Design and development of the CGT Spectacle website. It is aimed at the union's members and new members. The layout draws on historical elements of the CGT's graphic identity."
+    }
+  },
+  {
+    "id": "ateliers_geeks",
+    "titre": "Ateliers Geeks",
+    "annee": "2024",
+    "tags": ["didactique", "illustration"],
+    "details": ["dessin", "narration", "didactique", "numérique et arts plastiques", "milieu associatif"],
+    "description": "Encadrement et création de plusieurs ateliers pédagogiques de façon hebdomadaire depuis 2024. Les Ateliers Geeks sont une association qui organise des cours créatifs liés à la culture numérique pour un public de 6 à 18 ans.",
+    "lien": "https://www.ateliersgeeks.com/",
+    "images": ["01.webp", "02.webp", "03.webp", "04.webp"],
+    "en": {
+      "titre": "Ateliers Geeks",
+      "annee": "2024",
+      "details": ["drawing", "storytelling", "teaching", "digital and visual arts"],
+      "description": "Leading and designing several weekly teaching workshops since 2024. Ateliers Geeks is an association that runs creative classes about digital culture for young people aged 6 to 18."
+    }
+  },
+  {
+    "id": "ultimate",
+    "titre": "Ultimate",
+    "annee": "2021",
+    "tags": ["identité", "édition"],
+    "details": ["édition", "identité", "impression laser", "pochoir"],
+    "description": "Mise en page des règles officielles d'Ultimate de 2017 (frisbee). L'édition reprend la proportion et les codes visuels d'un terrain d'Ultimate. La mise en forme du texte conserve une clarté et une sobriété nécessaires pour une lecture du règlement.",
+    "images": ["01.webp", "02.webp", "03.webp", "04.webp", "05.webp"],
+    "en": {
+      "titre": "Ultimate",
+      "annee": "2021",
+      "details": ["publishing", "identity", "laser printing", "stencil"],
+      "description": "Layout of the 2017 official rules of Ultimate (frisbee). The publication borrows the proportions and visual codes of an Ultimate field. The typesetting keeps the clarity and restraint needed to read the rules."
+    }
+  },
+  {
+    "id": "constitutions_tunisienne",
+    "titre": "Palimpseste de Constitutions Tunisiennes",
+    "annee": "2022",
+    "tags": ["identité", "édition"],
+    "details": ["identité visuelle", "édition", "politique", "risographie", "InDesign", "Photoshop"],
+    "description": "Réalisation d'une édition superposant les trois différentes Constitutions de la Tunisie. Le choix des couleurs permet de distinguer les trois versions. Cela permet de mettre en avant les termes divergents dans l'évolution des articles.",
+    "images": ["01.webp", "02.webp", "03.webp", "04.webp", "05.webp", "06.webp"],
+    "en": {
+      "titre": "Palimpsest of Tunisian Constitutions",
+      "annee": "2022",
+      "details": ["visual identity", "publishing", "politics", "risograph", "InDesign", "Photoshop"],
+      "description": "A publication overlaying the three successive Constitutions of Tunisia. The choice of colours distinguishes the three versions and highlights the terms that diverge as the articles evolve."
+    }
+  },
+  {
+    "id": "archive_wwc",
+    "titre": "Archive Whole Web Catalog",
+    "annee": "2025",
+    "tags": ["web"],
+    "details": ["web", "archive", "HTML", "CSS", "JavaScript"],
+    "description": "Conception de maquette d'un site qui archive les différents médias d'un projet pédagogique réalisé par les étudiant·e·s de l'ENSAD sur des thématiques liées à la culture numérique. La mise en forme permet une navigation claire dans les différentes typologies de contenus.",
+    "stages": [[{ "nom": "Studio Kiösk", "lien": "https://studiokiosk.fr/" }, { "nom": "Benoît Montigné", "lien": "https://benoit-montigne.net/" }]],
+    "images": ["01.webp", "02.webp", "03.webp", "04.webp", "05.webp", "06.webp", "07.webp"],
+    "en": {
+      "titre": "Whole Web Catalog Archive",
+      "annee": "2025",
+      "details": ["web", "archive", "HTML", "CSS", "JavaScript"],
+      "description": "Mock-up design for a website archiving the media of a teaching project made by ENSAD students on topics related to digital culture. The layout allows clear navigation between the different types of content."
+    }
+  },
+  {
+    "id": "de",
+    "titre": "Édition sur le dé",
+    "annee": "2024",
+    "tags": ["édition", "illustration"],
+    "details": ["édition", "risographie", "dessin"],
+    "description": "Livre illustré sur la thématique du jeu, du hasard et du contrôle.",
+    "images": ["01.webp", "02.webp", "03.webp", "04.webp", "05.webp", "06.webp", "07.webp", "08.webp"],
+    "en": {
+      "titre": "A book about dice",
+      "annee": "2024",
+      "details": ["publishing", "risograph", "drawing"],
+      "description": "Illustrated book on the themes of play, chance and control."
+    }
+  },
+  {
+    "id": "d6cor",
+    "titre": "Numéro 6 de la revue Décor : TERMINAL",
+    "annee": "2026",
+    "tags": ["édition", "web"],
+    "details": ["édition", "CMS Kirby", "HTML", "CSS", "JavaScript"],
+    "description": "La revue traite du numérique et est commanditée par l'ENSAD. Les choix de mise en forme reprennent des éléments du Minitel, de composants électroniques et de l'interface d'un ordinateur.",
+    "stages": [[{ "nom": "Studio Variable", "lien": "https://studio-variable.com/" }, { "nom": "Sarah Garcin", "lien": "https://sarahgarcin.com/" }]],
+    "collaborations": [{ "nom": "Julie Blanc" }],
+    "images": ["01.webp", "02.webp", "03.webp"],
+    "en": {
+      "titre": "Issue 6 of Décor magazine: TERMINAL",
+      "annee": "2026",
+      "details": ["publishing", "Kirby CMS", "HTML", "CSS", "JavaScript"],
+      "description": "The magazine is about digital culture and is commissioned by ENSAD. The design draws on the Minitel, electronic components and computer interfaces."
+    }
+  },
+  {
+    "id": "les_choses_en_rond",
+    "titre": "Les choses en rond",
+    "annee": "2023",
+    "tags": ["édition", "illustration"],
+    "details": ["édition", "reliure", "illustration", "risographie", "Photoshop", "InDesign"],
+    "description": "Édition réalisée dans le cadre de mon échange étudiant à PaTI (Paju Typography Institute) en Corée du Sud. Expérimentation d'un principe de reliure pour superposer les pages.",
+    "images": ["01.webp", "02.webp", "03.webp", "04.webp", "05.webp"],
+    "en": {
+      "titre": "Les choses en rond",
+      "annee": "2023",
+      "details": ["publishing", "bookbinding", "illustration", "risograph", "Photoshop", "InDesign"],
+      "description": "Publication made during my student exchange at PaTI (Paju Typography Institute) in South Korea. An experiment with a binding method to overlay the pages."
+    }
+  }
+]
