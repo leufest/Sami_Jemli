@@ -3,7 +3,6 @@ const PAGE_PROJET = "projet.html";
 const TAGS_EN = { "identité": "identity", "édition": "publishing", "didactique": "teaching" };
 
 const header = document.querySelector("header");
-const ecranEtroit = matchMedia("(max-width: 1024px)");
 const ecranCarrousel = matchMedia("(min-width: 1025px) and (not (max-aspect-ratio: 1/1))");
 const sansAnimation = matchMedia("(prefers-reduced-motion: reduce)");
 const estAccueil = Boolean(document.getElementById("liste-projets"));
@@ -22,7 +21,6 @@ initialiserGrille();
 initialiserLangue();
 creerBarrePage();
 marquerPageActuelle();
-ecranEtroit.addEventListener("change", marquerPageActuelle);
 if (avecCartes) addEventListener("resize", ajusterImagesBientot);
 addEventListener("pageshow", evenement => {
   if (evenement.persisted) redessinerNavProjets?.();
@@ -178,7 +176,7 @@ function accorderTitres() {
 
 
 function marquerPageActuelle() {
-  const actuelle = !estProjet ? nomPage(location.pathname) : ecranEtroit.matches ? PAGE_ACCUEIL : null;
+  const actuelle = estProjet ? null : nomPage(location.pathname);
   header.querySelectorAll("nav > a").forEach(lien => {
     lien.classList.toggle("actuel", nomPage(lien.pathname) === actuelle);
   });
@@ -227,9 +225,10 @@ document.addEventListener("click", evenement => {
     evenement.preventDefault();
     return;
   }
-  const actuel = header.querySelector(".nav-projets > .actuel, nav > .actuel");
-  const cible = boutonDuHeader(lien);
-  if (!actuel || !cible || cible === actuel || !cible.getBoundingClientRect().width) return;
+  const visible = bouton => (bouton?.getBoundingClientRect().width ? bouton : null);
+  const actuel = visible(header.querySelector(".nav-projets > .actuel, nav > .actuel"));
+  const cible = visible(boutonDuHeader(lien));
+  if ((!actuel && !cible) || cible === actuel) return;
   evenement.preventDefault();
   transitionHeader(actuel, cible, lien.href);
 });
@@ -245,25 +244,39 @@ function boutonDuHeader(lien) {
 }
 
 function transitionHeader(actuel, cible, adresse) {
-  const largeur = actuel.getBoundingClientRect().width;
-  const classes = actuel.className;
-  actuel.className = "bouton";
-  const reduite = actuel.getBoundingClientRect().width;
-  actuel.className = classes;
-  const depart = cible.getBoundingClientRect().width;
+  const largeur = element => element.getBoundingClientRect().width;
+  const nav = header.querySelector("nav");
+  let libre = nav.clientWidth - [...nav.children].reduce((total, element) => total + largeur(element), 0);
+  const departs = new Map();
 
-  cible.removeAttribute("title");
-  actuel.style.width = `${largeur}px`;
-  cible.style.width = `${depart}px`;
+  if (actuel) {
+    const avant = largeur(actuel);
+    const classes = actuel.className;
+    actuel.className = "bouton";
+    const reduite = largeur(actuel);
+    actuel.className = classes;
+    libre += avant - reduite;
+    departs.set(actuel, [avant, reduite]);
+  }
+  if (cible) {
+    const avant = largeur(cible);
+    departs.set(cible, [avant, avant + libre]);
+    cible.removeAttribute("title");
+  }
+
+  departs.forEach(([avant], bouton) => { bouton.style.width = `${avant}px`; });
   header.classList.add("transition");
   header.offsetWidth;
 
-  actuel.className = "bouton partant";
-  actuel.removeAttribute("aria-current");
-  cible.className = "bouton arrivant";
-  cible.setAttribute("aria-current", "page");
-  actuel.style.width = `${reduite}px`;
-  cible.style.width = `${depart + largeur - reduite}px`;
+  if (actuel) {
+    actuel.className = "bouton partant";
+    actuel.removeAttribute("aria-current");
+  }
+  if (cible) {
+    cible.className = "bouton arrivant";
+    cible.setAttribute("aria-current", "page");
+  }
+  departs.forEach(([, apres], bouton) => { bouton.style.width = `${apres}px`; });
 
   let parti = false;
   const partir = () => {
@@ -271,7 +284,7 @@ function transitionHeader(actuel, cible, adresse) {
     parti = true;
     location.href = adresse;
   };
-  cible.addEventListener("transitionend", e => { if (e.propertyName === "width") partir(); });
+  (cible || actuel).addEventListener("transitionend", e => { if (e.propertyName === "width") partir(); });
   setTimeout(partir, 600);
 }
 

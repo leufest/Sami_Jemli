@@ -56,8 +56,9 @@
 
   --unite: round(1vmin, 1px);
   --texte-taille: calc(var(--unite) * 3.25);
-  --texte-taille-petite: calc(var(--texte-taille) * 2.5 / 3.25);
+  --texte-taille-petite: calc(var(--unite) * 2.5);
   --interligne: calc(var(--unite) * 4);
+  --interligne-petit: calc(var(--unite) * 3);
   --arrondi: var(--unite);
 
   --bouton-hauteur: calc(var(--unite) * 4);
@@ -82,7 +83,9 @@
     --colonnes: 1;
     --titre-largeur: 0px;
     --texte-taille: calc(var(--unite) * 4.5);
+    --texte-taille-petite: calc(var(--unite) * 3.75);
     --interligne: calc(var(--unite) * 6);
+    --interligne-petit: calc(var(--unite) * 5);
     --arrondi: calc(var(--unite) * 2);
     --bouton-hauteur: calc(var(--unite) * 6);
     --bouton-padding-cotes: calc(var(--unite) * 3);
@@ -255,6 +258,7 @@ body::after {
   color: var(--couleur-4);
   font-size: var(--texte-taille-petite);
   font-weight: bold;
+  line-height: var(--interligne-petit);
   overflow-wrap: anywhere;
 
   &:hover {
