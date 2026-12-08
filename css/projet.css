@@ -1,7 +1,7 @@
 #titre-projet {
-  font-size: calc(var(--unite) * 6);
+  font-size: var(--texte-taille-grande);
   font-weight: bold;
-  line-height: round(up, 1em, var(--interligne));
+  line-height: var(--interligne-grand);
 
   @media (min-width: 1025px) {
     display: none;
