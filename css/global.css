@@ -2,8 +2,6 @@
 ::before,
 ::after {
   box-sizing: border-box;
-  margin: 0;
-  padding: 0;
 }
 
 * {
@@ -47,6 +45,13 @@ a {
   text-decoration: none;
 }
 
+a:not(.bouton, .carte-projet) {
+  --ligne-de-base: calc((var(--interligne) - 0.98em) / 2 + 0.8233em);
+  text-decoration: underline 2px;
+  text-underline-position: auto;
+  text-underline-offset: calc(round(var(--ligne-de-base) + var(--unite), var(--unite)) - var(--ligne-de-base) - 1px);
+}
+
 button {
   background: none;
   border: 0;
@@ -65,10 +70,6 @@ img {
   text-shadow: 0 0 var(--unite) var(--couleur-2);
 }
 
-:is(p, ul) + :is(p, ul) {
-  margin-top: calc(var(--unite) * 2);
-}
-
 body::after {
   content: "";
   position: fixed;
@@ -78,6 +79,14 @@ body::after {
   background: linear-gradient(to bottom, transparent, var(--couleur-3));
   pointer-events: none;
   opacity: 0;
+
+  @media (700px < width <= 1800px) {
+    height: calc(var(--unite) * 4);
+  }
+
+  @media (width <= 700px) {
+    height: calc(var(--unite) * 4);
+  }
 }
 
 .contenu-dessous body::after {
@@ -89,7 +98,6 @@ body::after {
   --haut: calc(round((var(--bouton-hauteur) - 0.98em) / 2 + 0.8233em, var(--unite)) - 0.8233em);
   display: block;
   height: var(--bouton-hauteur);
-  padding: var(--haut) var(--bouton-padding-cotes) calc(var(--bouton-hauteur) - var(--haut) - 0.98em);
   border-radius: var(--arrondi);
   font-size: var(--texte-taille-petite);
   font-weight: bold;
@@ -125,7 +133,7 @@ body::after {
     box-shadow: var(--ombre-survol);
   }
 
-  @media (min-width: 1025px) {
+  @media (width > 1800px) {
     &:hover::after {
       box-shadow: var(--ombre-survol);
     }
@@ -157,14 +165,12 @@ body::after {
 
 .cartes {
   display: grid;
-  gap: calc(var(--unite) * 3);
 }
 
 .carte-projet {
   display: flex;
   flex-direction: column;
   min-width: 0;
-  padding: calc(var(--carte-padding) - var(--unite)) var(--carte-padding) var(--carte-padding);
   border-radius: var(--arrondi);
   outline: 2px solid var(--couleur-4);
   background: var(--couleur-1);
@@ -174,7 +180,7 @@ body::after {
   line-height: var(--interligne-petit);
   overflow-wrap: anywhere;
 
-  @media (min-width: 1025px) {
+  @media (width > 1800px) {
     &:hover {
       position: relative;
       z-index: 1;
@@ -184,8 +190,6 @@ body::after {
 
   & .carte-images {
     display: flex;
-    margin-top: var(--unite);
-    gap: calc(var(--unite) * 2);
     overflow: hidden;
   }
 
@@ -204,6 +208,7 @@ body::after {
   bottom: 0;
   z-index: 11;
   width: var(--barre-largeur);
+  background: var(--couleur-2);
   touch-action: none;
   cursor: pointer;
 
@@ -215,16 +220,9 @@ body::after {
     right: 0;
     height: var(--longueur);
     background: var(--couleur-4);
-    box-shadow: var(--ombre);
   }
 
-  @media (min-width: 1025px) {
-    &:hover .curseur {
-      box-shadow: 0 0 calc(var(--unite) * 3) var(--couleur-4);
-    }
-  }
-
-  @media (max-width: 1024px) {
+  @media (width <= 1800px) {
     display: none;
   }
 }
@@ -232,13 +230,12 @@ body::after {
 
 header {
   position: fixed;
-  top: var(--marge-haut);
+  top: calc(var(--unite) * 2);
   left: 0;
   right: 0;
   z-index: 10;
   display: flex;
   height: var(--bouton-hauteur);
-  padding: 0 calc(var(--barre-largeur) + var(--unite) * 2) 0 calc(var(--unite) * 2);
   font-size: var(--texte-taille-petite);
 
   & nav,
@@ -249,7 +246,6 @@ header {
 
   & nav {
     flex: 1;
-    margin-right: calc(var(--unite) * 2);
 
     & > .actuel {
       flex: 1;
@@ -264,7 +260,6 @@ header {
     & > * {
       flex: none;
       width: calc(var(--unite) * 2);
-      padding-inline: 0;
     }
 
     & > .actuel {
@@ -276,16 +271,10 @@ header {
 
     & span {
       display: block;
-      margin-block: -0.5em;
-      padding-block: 0.5em;
       overflow: hidden;
       text-indent: var(--bouton-padding-cotes);
       mask-image: linear-gradient(to right, #000 calc(100% - var(--bouton-padding-cotes)), transparent);
     }
-  }
-
-  & .langues {
-    gap: calc(var(--unite) * 2);
   }
 
   & [data-langue] {
@@ -302,9 +291,15 @@ header {
     transition: width 0.5s ease-in-out, background-color 0.5s ease-in-out, color 0.5s ease-in-out;
   }
 
-  @media (max-width: 1024px) {
-    padding-inline: var(--marge-gauche) var(--marge-droite);
+  @media (700px < width <= 1800px) {
+    top: calc(var(--unite) * 4);
+  }
 
+  @media (width <= 700px) {
+    top: calc(var(--unite) * 4);
+  }
+
+  @media (width <= 1800px) {
     & .nav-projets {
       display: none;
     }
@@ -315,8 +310,6 @@ header {
 main {
   display: flex;
   flex-direction: column;
-  gap: calc(var(--unite) * 6);
-  padding: var(--contenu-debut) var(--marge-droite) calc(var(--unite) * 6) var(--marge-gauche);
 
   & img {
     filter: drop-shadow(var(--ombre));
@@ -327,12 +320,10 @@ section,
 .partie {
   display: grid;
   align-content: start;
-  scroll-margin-top: var(--contenu-debut);
 }
 
 section {
   grid-template-columns: repeat(var(--colonnes), minmax(0, 1fr));
-  gap: calc(var(--unite) * 6) var(--unite);
 }
 
 .partie {
@@ -347,20 +338,24 @@ section {
   &::before {
     content: "";
     position: absolute;
-    top: calc(var(--unite) * -3 - 1px);
+    top: calc(var(--unite) * -4 - 1px);
     left: 0;
     right: 0;
     border-top: 2px solid var(--couleur-3);
     box-shadow: var(--ombre);
+
+    @media (700px < width <= 1800px) {
+      top: calc(var(--unite) * -4 - 1px);
+    }
+
+    @media (width <= 700px) {
+      top: calc(var(--unite) * -4 - 1px);
+    }
   }
 }
 
 :where(section > *, .partie > *) {
   grid-column: 2 / -1;
-}
-
-.texte {
-  grid-column: 2 / span 4;
 }
 
 :is(section, .partie) > h2 {
@@ -369,7 +364,6 @@ section {
   position: sticky;
   top: var(--contenu-debut);
   z-index: 5;
-  padding-right: calc(var(--unite) * 3);
   font-style: italic;
 }
 
@@ -377,41 +371,14 @@ section {
   grid-row: 1 / span 99;
 }
 
-@media (max-width: 1024px) {
-  :where(section > *, .partie > *),
-  .texte {
+@media (width <= 1800px) {
+  :where(section > *, .partie > *) {
     grid-column: 1;
   }
 
   :is(section, .partie) > h2 {
     grid-row: auto;
     position: static;
-  }
-
-  /* contenu – 6u – filet – 2u – h2 – 4u – contenu (filet centré sur la ligne de grille) */
-  main,
-  section {
-    row-gap: calc(var(--unite) * 8);
-  }
-
-  main {
-    padding-bottom: calc(var(--unite) * 12);
-  }
-
-  .cartes {
-    gap: calc(var(--unite) * 4);
-  }
-
-  :is(section, .partie) + :is(section, .partie),
-  #titre-projet + .partie {
-    &::before {
-      top: calc(var(--unite) * -2 - 1px);
-    }
-  }
-
-  .partie,
-  section:has(> h2) {
-    row-gap: calc(var(--unite) * 4);
   }
 }
 
@@ -424,8 +391,10 @@ section {
   pointer-events: none;
   background: linear-gradient(to bottom, rgb(255 0 128 / 0.5) 1px, transparent 1px) 0 0 / 100% var(--unite);
 
-  .grille-visible & {
-    display: block;
+  @media (width > 1800px) {
+    .grille-visible & {
+      display: block;
+    }
   }
 
   &::before {
@@ -435,6 +404,6 @@ section {
     bottom: 0;
     left: var(--marge-gauche);
     right: var(--marge-droite);
-    background: linear-gradient(to right, rgb(255 0 128 / 0.12) var(--colonne-largeur), transparent 0) 0 0 / calc(var(--colonne-largeur) + var(--unite)) 100%;
+    background: linear-gradient(to right, rgb(255 0 128 / 0.12) var(--colonne-largeur), transparent 0) 0 0 / calc(var(--colonne-largeur) + var(--gouttiere)) 100%;
   }
 }

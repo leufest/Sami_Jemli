@@ -3,7 +3,7 @@ const PAGE_PROJET = "projet.html";
 const TAGS_EN = { "identité": "identity", "édition": "publishing", "didactique": "teaching" };
 
 const header = document.querySelector("header");
-const ecranCarrousel = matchMedia("(min-width: 1025px) and (not (max-aspect-ratio: 1/1))");
+const ecranCarrousel = matchMedia("(width > 1800px) and (not (max-aspect-ratio: 1/1))");
 const sansAnimation = matchMedia("(prefers-reduced-motion: reduce)");
 const estAccueil = Boolean(document.getElementById("liste-projets"));
 const estProjet = Boolean(document.getElementById("projet"));
@@ -444,7 +444,7 @@ function afficherProjet() {
     return lien;
   }));
 
-  ["collaborations", "stages"].forEach(champ => {
+  ["clients", "collaborations", "stages"].forEach(champ => {
     const lignes = projet[champ] || [];
     document.getElementById(champ).hidden = !lignes.length;
     document.getElementById(`${champ}-projet`).replaceChildren(...lignes.map(ligne => {

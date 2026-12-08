@@ -55,49 +55,70 @@
   --couleur-5: rgb(0, 0, 0);
 
   --unite: round(1vmin, 1px);
+
   --texte-taille: calc(var(--unite) * 3.25);
   --texte-taille-petite: calc(var(--unite) * 2.5);
+  --texte-taille-grande: calc(var(--unite) * 6);
   --interligne: calc(var(--unite) * 4);
   --interligne-petit: calc(var(--unite) * 3);
-  --texte-taille-grande: calc(var(--unite) * 6);
   --interligne-grand: calc(var(--unite) * 7);
-  --arrondi: var(--unite);
 
+  --arrondi: var(--unite);
   --bouton-hauteur: calc(var(--unite) * 4);
   --bouton-padding-cotes: calc(var(--unite) * 2);
-  --carte-padding: calc(var(--unite) * 2);
 
   --barre-largeur: calc(var(--unite) * 2);
   --marge-gauche: calc(var(--unite) * 4);
   --marge-droite: calc(var(--barre-largeur) + var(--unite) * 4);
-  --marge-haut: calc(var(--unite) * 2);
   --contenu-debut: calc(var(--bouton-hauteur) + var(--unite) * 8);
 
-  --colonnes: 6;
-  --colonne-largeur: calc((100vw - var(--marge-gauche) - var(--marge-droite) - var(--unite) * (var(--colonnes) - 1)) / var(--colonnes));
-  --titre-largeur: calc(var(--colonne-largeur) + var(--unite));
+  --colonnes: 5;
+  --gouttiere: calc(var(--unite) * 2);
+  --colonne-largeur: calc((100vw - var(--marge-gauche) - var(--marge-droite) - var(--gouttiere) * (var(--colonnes) - 1)) / var(--colonnes));
+  --titre-largeur: calc(var(--colonne-largeur) + var(--gouttiere));
 
   --ombre: 0 0 calc(var(--unite) * 0.5) var(--couleur-1);
   --ombre-survol: 0 0 var(--unite) calc(2px + var(--unite)) var(--couleur-4);
 }
 
-@media (max-width: 1024px) {
+@media (700px < width <= 1800px) {
   :root {
     --unite: round(1.2vw, 1px);
+
+    --texte-taille: calc(var(--unite) * 4);
+    --texte-taille-petite: calc(var(--unite) * 3);
+    --interligne: calc(var(--unite) * 5);
+    --interligne-petit: calc(var(--unite) * 5);
+
+    --arrondi: calc(var(--unite) * 1.5);
+    --bouton-hauteur: calc(var(--unite) * 6);
+    --bouton-padding-cotes: calc(var(--unite) * 2);
+
+    --barre-largeur: 0px;
+    --contenu-debut: calc(var(--bouton-hauteur) + var(--unite) * 10);
+
     --colonnes: 1;
     --titre-largeur: 0px;
+  }
+}
+
+@media (width <= 700px) {
+  :root {
+    --unite: round(1.2vw, 1px);
+
     --texte-taille: calc(var(--unite) * 4.5);
     --texte-taille-petite: calc(var(--unite) * 3.75);
     --interligne: calc(var(--unite) * 6);
     --interligne-petit: calc(var(--unite) * 5);
+
     --arrondi: calc(var(--unite) * 2);
     --bouton-hauteur: calc(var(--unite) * 6);
     --bouton-padding-cotes: calc(var(--unite) * 3);
-    --carte-padding: calc(var(--unite) * 3);
+
     --barre-largeur: 0px;
-    --marge-gauche: calc(var(--unite) * 4);
-    --marge-droite: calc(var(--unite) * 4);
-    --marge-haut: calc(var(--unite) * 4);
     --contenu-debut: calc(var(--bouton-hauteur) + var(--unite) * 10);
+
+    --colonnes: 1;
+    --titre-largeur: 0px;
   }
 }
