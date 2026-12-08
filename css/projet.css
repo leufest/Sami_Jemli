@@ -3,7 +3,7 @@
   font-weight: bold;
   line-height: var(--interligne-grand);
 
-  @media (width > 1800px) {
+  @media (width > 1080px) {
     display: none;
 
     & + .partie::before {
@@ -24,7 +24,7 @@
     filter: drop-shadow(0 0 calc(var(--unite) * 0.25) var(--couleur-5));
   }
 
-  @media (width <= 1800px) {
+  @media (width <= 1080px) {
     align-items: center;
   }
 }
@@ -33,7 +33,7 @@
   display: none;
 }
 
-@media (width > 1800px) and (not (max-aspect-ratio: 1/1)) {
+@media (width > 1080px) and (not (max-aspect-ratio: 1/1)) {
   #carrousel {
     display: flex;
     flex-direction: column;

@@ -81,7 +81,7 @@
   --ombre-survol: 0 0 var(--unite) calc(2px + var(--unite)) var(--couleur-4);
 }
 
-@media (700px < width <= 1800px) {
+@media (700px < width <= 1080px) {
   :root {
     --unite: round(1.2vw, 1px);
 

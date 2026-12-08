@@ -27,7 +27,7 @@
     gap: calc(var(--unite) * 2);
   }
 
-  @media (700px < width <= 1800px) {
+  @media (700px < width <= 1080px) {
     padding: calc(var(--unite) * 2) calc(var(--unite) * 3) calc(var(--unite) * 3);
 
     & .carte-images {
@@ -67,7 +67,7 @@ header {
     gap: calc(var(--unite) * 2);
   }
 
-  @media (700px < width <= 1800px) {
+  @media (700px < width <= 1080px) {
     padding-inline: var(--marge-gauche) var(--marge-droite);
 
     & nav {
@@ -89,7 +89,7 @@ main {
   gap: calc(var(--unite) * 8);
   padding: var(--contenu-debut) var(--marge-droite) calc(var(--unite) * 6) var(--marge-gauche);
 
-  @media (700px < width <= 1800px) {
+  @media (700px < width <= 1080px) {
     gap: calc(var(--unite) * 8);
     padding-bottom: calc(var(--unite) * 12);
   }
@@ -108,7 +108,7 @@ section,
 section {
   gap: calc(var(--unite) * 8) var(--gouttiere);
 
-  @media (700px < width <= 1800px) {
+  @media (700px < width <= 1080px) {
     row-gap: calc(var(--unite) * 8);
   }
 
@@ -117,7 +117,7 @@ section {
   }
 }
 
-@media (700px < width <= 1800px) {
+@media (700px < width <= 1080px) {
   .partie,
   section:has(> h2) {
     row-gap: calc(var(--unite) * 4);
@@ -135,7 +135,7 @@ section {
 #galerie {
   gap: calc(var(--unite) * 4);
 
-  @media (700px < width <= 1800px) {
+  @media (700px < width <= 1080px) {
     gap: calc(var(--unite) * 3);
   }
 
@@ -144,7 +144,7 @@ section {
   }
 }
 
-@media (width > 1800px) and (not (max-aspect-ratio: 1/1)) {
+@media (width > 1080px) and (not (max-aspect-ratio: 1/1)) {
   #carrousel {
     margin-inline: calc((var(--marge-gauche) + var(--titre-largeur)) * -1) calc(var(--marge-droite) * -1);
   }

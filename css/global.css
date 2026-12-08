@@ -80,7 +80,7 @@ body::after {
   pointer-events: none;
   opacity: 0;
 
-  @media (700px < width <= 1800px) {
+  @media (700px < width <= 1080px) {
     height: calc(var(--unite) * 4);
   }
 
@@ -133,7 +133,7 @@ body::after {
     box-shadow: var(--ombre-survol);
   }
 
-  @media (width > 1800px) {
+  @media (width > 1080px) {
     &:hover::after {
       box-shadow: var(--ombre-survol);
     }
@@ -180,7 +180,7 @@ body::after {
   line-height: var(--interligne-petit);
   overflow-wrap: anywhere;
 
-  @media (width > 1800px) {
+  @media (width > 1080px) {
     &:hover {
       position: relative;
       z-index: 1;
@@ -222,7 +222,7 @@ body::after {
     background: var(--couleur-4);
   }
 
-  @media (width <= 1800px) {
+  @media (width <= 1080px) {
     display: none;
   }
 }
@@ -291,7 +291,7 @@ header {
     transition: width 0.5s ease-in-out, background-color 0.5s ease-in-out, color 0.5s ease-in-out;
   }
 
-  @media (700px < width <= 1800px) {
+  @media (700px < width <= 1080px) {
     top: calc(var(--unite) * 4);
   }
 
@@ -299,7 +299,7 @@ header {
     top: calc(var(--unite) * 4);
   }
 
-  @media (width <= 1800px) {
+  @media (width <= 1080px) {
     & .nav-projets {
       display: none;
     }
@@ -344,7 +344,7 @@ section {
     border-top: 2px solid var(--couleur-3);
     box-shadow: var(--ombre);
 
-    @media (700px < width <= 1800px) {
+    @media (700px < width <= 1080px) {
       top: calc(var(--unite) * -4 - 1px);
     }
 
@@ -371,7 +371,7 @@ section {
   grid-row: 1 / span 99;
 }
 
-@media (width <= 1800px) {
+@media (width <= 1080px) {
   :where(section > *, .partie > *) {
     grid-column: 1;
   }
@@ -391,7 +391,7 @@ section {
   pointer-events: none;
   background: linear-gradient(to bottom, rgb(255 0 128 / 0.5) 1px, transparent 1px) 0 0 / 100% var(--unite);
 
-  @media (width > 1800px) {
+  @media (width > 1080px) {
     .grille-visible & {
       display: block;
     }
