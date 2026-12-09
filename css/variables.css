@@ -56,20 +56,21 @@
 
   --unite: max(6px, round(0.5vw, 1px));
 
-  --espace-petit: calc(var(--unite) * 2);
+  --espace-mini: calc(var(--unite) * 1);
+  --espace-petit: calc(var(--espace-mini) * 2);
   --espace-moyen: calc(var(--espace-petit) * 2);
   --espace-grand: calc(var(--espace-moyen) * 2);
 
-  --interligne-petit: calc(var(--unite) * 3);
+  --interligne-petit: calc(var(--unite) * 4);
   --texte-taille-petite: calc(var(--interligne-petit) * 0.75);
 
-  --interligne: calc(var(--unite) * 4);
+  --interligne: calc(var(--unite) * 5);
   --texte-taille: calc(var(--interligne) * 0.8);
 
   --interligne-grand: calc(var(--unite) * 6);
   --texte-taille-grande: calc(var(--interligne-grand) * 0.9);
 
-  --arrondi: var(--unite);
+  --arrondi: calc(var(--unite) * 1.5);
   --bouton-hauteur: calc(var(--unite) * 4);
   --bouton-padding-cotes: calc(var(--unite) * 2);
 

@@ -40,6 +40,11 @@ ul {
   list-style: none;
 }
 
+h2 {
+  font-size: var(--texte-taille-petite);
+  line-height: var(--interligne-petit);
+}
+
 a {
   color: var(--couleur-4);
   text-decoration: none;
@@ -81,19 +86,11 @@ body::after {
   content: "";
   position: fixed;
   inset: auto 0 0;
-  height: calc(var(--unite) * 2);
+  height: var(--espace-petit);
   z-index: 9;
   background: linear-gradient(to bottom, transparent, var(--couleur-3));
   pointer-events: none;
   opacity: 0;
-
-  @media (700px < width <= 1080px) {
-    height: calc(var(--unite) * 4);
-  }
-
-  @media (width <= 700px) {
-    height: calc(var(--unite) * 4);
-  }
 }
 
 .contenu-dessous body::after {
@@ -383,10 +380,8 @@ section {
   pointer-events: none;
   background: linear-gradient(to bottom, rgb(255 0 128 / 0.5) 1px, transparent 1px) 0 0 / 100% var(--unite);
 
-  @media (width > 1080px) {
-    .grille-visible & {
-      display: block;
-    }
+  .grille-visible & {
+    display: block;
   }
 
   &::before {

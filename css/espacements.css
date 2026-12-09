@@ -22,7 +22,7 @@
   padding: var(--espace-petit);
 
   & .carte-images {
-    margin-top: var(--espace-petit);
+    margin-top: var(--espace-mini);
     gap: var(--espace-petit);
   }
 }
