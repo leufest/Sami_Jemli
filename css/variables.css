@@ -70,14 +70,14 @@
   --interligne-grand: calc(var(--unite) * 6);
   --texte-taille-grande: calc(var(--interligne-grand) * 0.9);
 
-  --arrondi: calc(var(--unite) * 1.5);
-  --bouton-hauteur: calc(var(--unite) * 4);
-  --bouton-padding-cotes: calc(var(--unite) * 2);
+  --arrondi: var(--espace-petit);
 
   --barre-largeur: calc(var(--unite) * 2);
-  --marge-gauche: var(--espace-moyen);
-  --marge-droite: calc(var(--barre-largeur) + var(--espace-moyen));
-  --contenu-debut: calc(var(--bouton-hauteur) + var(--espace-grand));
+  --marge-gauche: var(--espace-grand);
+  --marge-droite: calc(var(--barre-largeur) + var(--espace-grand));
+  --header-haut: var(--espace-moyen);
+  --header-hauteur: calc(var(--texte-taille-petite) * 0.98 + var(--espace-petit) * 2);
+  --contenu-debut: calc(var(--header-haut) + var(--header-hauteur) + var(--espace-grand));
 
   --colonnes: 5;
   --gouttiere: var(--espace-petit);
@@ -104,6 +104,8 @@
     --unite: max(6px, round(1vw, 1px));
 
     --barre-largeur: 0px;
+    --marge-gauche: var(--espace-moyen);
+    --marge-droite: var(--espace-moyen);
     --colonnes: 1;
     --titre-largeur: 0px;
   }

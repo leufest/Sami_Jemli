@@ -43,6 +43,7 @@ ul {
 h2 {
   font-size: var(--texte-taille-petite);
   line-height: var(--interligne-petit);
+  font-weight: bold;
 }
 
 a {
@@ -99,12 +100,9 @@ body::after {
 
 
 .bouton {
-  --haut: calc(round((var(--bouton-hauteur) - 0.98em) / 2 + 0.8233em, var(--unite)) - 0.8233em);
   display: block;
-  height: var(--bouton-hauteur);
   border-radius: var(--arrondi);
   font-size: var(--texte-taille-petite);
-  font-weight: bold;
   line-height: 0.98em;
   white-space: nowrap;
 }
@@ -160,10 +158,6 @@ body::after {
   display: flex;
   flex-wrap: wrap;
   isolation: isolate;
-
-  & > .bouton {
-    font-weight: normal;
-  }
 }
 
 
@@ -180,7 +174,6 @@ body::after {
   background: var(--couleur-1);
   color: var(--couleur-4);
   font-size: var(--texte-taille-petite);
-  font-weight: bold;
   line-height: var(--interligne-petit);
   overflow-wrap: anywhere;
 
@@ -200,7 +193,7 @@ body::after {
   & img {
     flex: none;
     width: auto;
-    height: calc(var(--unite) * 10);
+    height: var(--espace-grand);
     filter: none;
   }
 }
@@ -235,12 +228,11 @@ body::after {
 
 header {
   position: fixed;
-  top: var(--espace-petit);
+  top: var(--header-haut);
   left: 0;
   right: 0;
   z-index: 10;
   display: flex;
-  height: var(--bouton-hauteur);
   font-size: var(--texte-taille-petite);
 
   & nav,
@@ -264,27 +256,25 @@ header {
 
     & > * {
       flex: none;
-      width: calc(var(--unite) * 2);
+      width: var(--espace-moyen);
     }
 
     & > .actuel {
       flex: 1;
       width: auto;
-      min-width: calc(var(--unite) * 20);
+      min-width: calc(var(--espace-grand) + var(--espace-moyen));
       contain: inline-size;
     }
 
     & span {
       display: block;
       overflow: hidden;
-      text-indent: var(--bouton-padding-cotes);
-      mask-image: linear-gradient(to right, #000 calc(100% - var(--bouton-padding-cotes)), transparent);
+      text-indent: var(--espace-moyen);
+      mask-image: linear-gradient(to right, #000 calc(100% - var(--espace-moyen)), transparent);
     }
   }
 
   & [data-langue] {
-    font-weight: normal;
-
     &.actif {
       display: none;
     }
@@ -350,9 +340,6 @@ section {
 :is(section, .partie) > h2 {
   grid-column: 1;
   align-self: start;
-  position: sticky;
-  top: var(--contenu-debut);
-  z-index: 5;
   font-style: italic;
 }
 
@@ -367,7 +354,6 @@ section {
 
   :is(section, .partie) > h2 {
     grid-row: auto;
-    position: static;
   }
 }
 

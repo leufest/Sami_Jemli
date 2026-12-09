@@ -9,8 +9,12 @@
   margin-top: var(--espace-petit);
 }
 
-.bouton {
-  padding: var(--haut) var(--bouton-padding-cotes) calc(var(--bouton-hauteur) - var(--haut) - 0.98em);
+:where(header, .liste-tags) .bouton {
+  padding: var(--espace-petit) var(--espace-moyen);
+}
+
+:where(.liste-tags) .bouton {
+  padding: var(--espace-mini) var(--espace-petit);
 }
 
 
@@ -19,7 +23,7 @@
 }
 
 .carte-projet {
-  padding: var(--espace-petit);
+  padding: var(--espace-petit) var(--espace-moyen);
 
   & .carte-images {
     margin-top: var(--espace-mini);
@@ -29,7 +33,7 @@
 
 
 header {
-  padding: 0 calc(var(--barre-largeur) + var(--espace-petit)) 0 var(--espace-petit);
+  padding: 0 calc(var(--barre-largeur) + var(--espace-moyen)) 0 var(--espace-moyen);
 
   & nav {
     margin-right: var(--espace-petit);

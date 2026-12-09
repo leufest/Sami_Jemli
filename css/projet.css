@@ -41,7 +41,7 @@
   #carrousel {
     display: flex;
     flex-direction: column;
-    height: calc(100svh - var(--carrousel-haut, var(--contenu-debut)) - var(--espace-grand) / 2 - var(--unite) * 4);
+    height: calc(100svh - var(--carrousel-haut, var(--contenu-debut)) - var(--espace-grand));
   }
 
   #galerie {
@@ -82,8 +82,8 @@
 
   .saucisse {
     flex: none;
-    width: calc(var(--unite) * 4);
-    height: calc(var(--unite) * 2);
+    width: var(--espace-moyen);
+    height: var(--espace-moyen);
     border-radius: var(--arrondi);
   }
 }
