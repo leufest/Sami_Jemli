@@ -34,14 +34,17 @@
 
 header {
   padding: 0 calc(var(--barre-largeur) + var(--espace-moyen)) 0 var(--espace-moyen);
-  row-gap: var(--espace-petit);
 
-  & .langues {
-    margin-right: calc(var(--marge-droite) - var(--barre-largeur) - var(--espace-moyen));
+  & nav {
+    margin-right: var(--espace-petit);
+  }
+
+  &.sans-langues nav {
+    margin-right: 0;
   }
 
   & [data-langue] {
-    padding: var(--espace-petit);
+    padding: var(--espace-mini);
   }
 
   & .nav-projets {

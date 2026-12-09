@@ -232,7 +232,7 @@ header {
   left: 0;
   right: 0;
   z-index: 10;
-  display: grid;
+  display: flex;
   font-size: var(--texte-taille-petite);
 
   & nav,
@@ -242,7 +242,11 @@ header {
 
   & .langues {
     display: grid;
-    justify-self: end;
+    align-self: center;
+  }
+
+  &.sans-langues .langues {
+    display: none;
   }
 
   & nav {

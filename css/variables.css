@@ -76,7 +76,7 @@
   --marge-gauche: var(--espace-grand);
   --marge-droite: calc(var(--barre-largeur) + var(--espace-grand));
   --header-haut: var(--espace-moyen);
-  --header-hauteur: calc((var(--texte-taille-petite) * 0.98 + var(--espace-petit) * 2) * 2 + var(--espace-petit));
+  --header-hauteur: calc(var(--texte-taille-petite) * 0.98 + var(--espace-petit) * 2);
   --contenu-debut: calc(var(--header-haut) + var(--header-hauteur) + var(--espace-grand));
 
   --colonnes: 5;
