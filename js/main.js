@@ -88,6 +88,18 @@ function lienExterne(adresse, nom) {
   return lien;
 }
 
+function attendreImage(image) {
+  image.classList.add("en-attente");
+  image.addEventListener("load", () => image.classList.remove("en-attente"), { once: true });
+}
+
+function dimensionner(image, dimensions) {
+  if (!dimensions) return;
+  const [largeur, hauteur] = dimensions;
+  image.style.aspectRatio = `auto ${largeur} / ${hauteur}`;
+  image.style.setProperty("--proportion", largeur / hauteur);
+}
+
 function parImage(fonction) {
   let prevu = false;
   return () => {
@@ -119,8 +131,14 @@ function defilerVers(element, sens, arrivee, instantane = false) {
 
 
 function initialiserGrille() {
-  const bouton = document.getElementById("bouton-grille");
-  if (!bouton) return;
+  const bouton = document.createElement("button");
+  bouton.type = "button";
+  bouton.id = "bouton-grille";
+  bouton.className = "bouton";
+  bouton.textContent = "grille";
+  bouton.setAttribute("aria-hidden", "true");
+  bouton.tabIndex = -1;
+  document.body.append(bouton);
   const calque = document.createElement("div");
   calque.id = "grille";
   document.body.append(calque);
@@ -357,6 +375,7 @@ function remplirCarte(carte, projet) {
     const image = document.createElement("img");
     const dimensions = miniatures[`${projet.id}/${fichier}`];
     image.loading = "lazy";
+    attendreImage(image);
     image.dataset.alt = `${titre}, image ${i + 1}`;
     if (dimensions) {
       image.dataset.src = `figures/${projet.id}/petites/${fichier}`;
@@ -476,6 +495,8 @@ function afficherGalerie(projet) {
   const carrousel = document.getElementById("carrousel");
   const images = projet.images.map((fichier, i) => {
     const image = document.createElement("img");
+    attendreImage(image);
+    dimensionner(image, miniatures[`${projet.id}/${fichier}`]);
     image.src = `figures/${projet.id}/${fichier}`;
     image.alt = `${projet.titre}, image ${i + 1}`;
     return image;

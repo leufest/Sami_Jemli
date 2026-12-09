@@ -54,49 +54,45 @@
   --couleur-4: rgb(85, 40, 181);
   --couleur-5: rgb(0, 0, 0);
 
-  --unite: round(1vmin, 1px);
+  --unite: max(6px, round(0.5vw, 1px));
 
-  --texte-taille: calc(var(--unite) * 3.25);
-  --texte-taille-petite: calc(var(--unite) * 2.5);
-  --texte-taille-grande: calc(var(--unite) * 6);
-  --interligne: calc(var(--unite) * 4);
+  --espace-petit: calc(var(--unite) * 2);
+  --espace-moyen: calc(var(--espace-petit) * 2);
+  --espace-grand: calc(var(--espace-moyen) * 2);
+
   --interligne-petit: calc(var(--unite) * 3);
-  --interligne-grand: calc(var(--unite) * 7);
+  --texte-taille-petite: calc(var(--interligne-petit) * 0.75);
+
+  --interligne: calc(var(--unite) * 4);
+  --texte-taille: calc(var(--interligne) * 0.8);
+
+  --interligne-grand: calc(var(--unite) * 6);
+  --texte-taille-grande: calc(var(--interligne-grand) * 0.9);
 
   --arrondi: var(--unite);
   --bouton-hauteur: calc(var(--unite) * 4);
   --bouton-padding-cotes: calc(var(--unite) * 2);
 
   --barre-largeur: calc(var(--unite) * 2);
-  --marge-gauche: calc(var(--unite) * 4);
-  --marge-droite: calc(var(--barre-largeur) + var(--unite) * 4);
-  --contenu-debut: calc(var(--bouton-hauteur) + var(--unite) * 8);
+  --marge-gauche: var(--espace-moyen);
+  --marge-droite: calc(var(--barre-largeur) + var(--espace-moyen));
+  --contenu-debut: calc(var(--bouton-hauteur) + var(--espace-grand));
 
   --colonnes: 5;
-  --gouttiere: calc(var(--unite) * 2);
+  --gouttiere: var(--espace-petit);
   --colonne-largeur: calc((100vw - var(--marge-gauche) - var(--marge-droite) - var(--gouttiere) * (var(--colonnes) - 1)) / var(--colonnes));
   --titre-largeur: calc(var(--colonne-largeur) + var(--gouttiere));
 
   --ombre: 0 0 calc(var(--unite) * 0.5) var(--couleur-1);
+  --ombre-image: drop-shadow(0 0 calc(var(--unite) * 0.25) var(--couleur-5));
   --ombre-survol: 0 0 var(--unite) calc(2px + var(--unite)) var(--couleur-4);
 }
 
 @media (700px < width <= 1080px) {
   :root {
-    --unite: round(1.2vw, 1px);
-
-    --texte-taille: calc(var(--unite) * 4);
-    --texte-taille-petite: calc(var(--unite) * 3);
-    --interligne: calc(var(--unite) * 5);
-    --interligne-petit: calc(var(--unite) * 5);
-
-    --arrondi: calc(var(--unite) * 1.5);
-    --bouton-hauteur: calc(var(--unite) * 6);
-    --bouton-padding-cotes: calc(var(--unite) * 2);
+    --unite: max(6px, round(0.7vw, 1px));
 
     --barre-largeur: 0px;
-    --contenu-debut: calc(var(--bouton-hauteur) + var(--unite) * 10);
-
     --colonnes: 1;
     --titre-largeur: 0px;
   }
@@ -104,20 +100,9 @@
 
 @media (width <= 700px) {
   :root {
-    --unite: round(1.2vw, 1px);
-
-    --texte-taille: calc(var(--unite) * 4.5);
-    --texte-taille-petite: calc(var(--unite) * 3.75);
-    --interligne: calc(var(--unite) * 6);
-    --interligne-petit: calc(var(--unite) * 5);
-
-    --arrondi: calc(var(--unite) * 2);
-    --bouton-hauteur: calc(var(--unite) * 6);
-    --bouton-padding-cotes: calc(var(--unite) * 3);
+    --unite: max(6px, round(1vw, 1px));
 
     --barre-largeur: 0px;
-    --contenu-debut: calc(var(--bouton-hauteur) + var(--unite) * 10);
-
     --colonnes: 1;
     --titre-largeur: 0px;
   }

@@ -64,6 +64,13 @@ img {
   max-width: 100%;
 }
 
+img.en-attente {
+  background: var(--couleur-2);
+  filter: var(--ombre-image);
+  color: transparent;
+  font-size: 0;
+}
+
 ::selection {
   background: var(--couleur-4);
   color: var(--couleur-2);
@@ -105,7 +112,7 @@ body::after {
   white-space: nowrap;
 }
 
-:is(header .bouton, .liste-tags > .bouton, .saucisse) {
+:is(header .bouton, .liste-tags > .bouton, .saucisse, body > .bouton) {
   position: relative;
   background: var(--couleur-1);
   color: var(--couleur-4);
@@ -197,6 +204,7 @@ body::after {
     flex: none;
     width: auto;
     height: calc(var(--unite) * 10);
+    filter: none;
   }
 }
 
@@ -230,7 +238,7 @@ body::after {
 
 header {
   position: fixed;
-  top: calc(var(--unite) * 2);
+  top: var(--espace-petit);
   left: 0;
   right: 0;
   z-index: 10;
@@ -291,14 +299,6 @@ header {
     transition: width 0.5s ease-in-out, background-color 0.5s ease-in-out, color 0.5s ease-in-out;
   }
 
-  @media (700px < width <= 1080px) {
-    top: calc(var(--unite) * 4);
-  }
-
-  @media (width <= 700px) {
-    top: calc(var(--unite) * 4);
-  }
-
   @media (width <= 1080px) {
     & .nav-projets {
       display: none;
@@ -338,19 +338,11 @@ section {
   &::before {
     content: "";
     position: absolute;
-    top: calc(var(--unite) * -4 - 1px);
+    top: calc(var(--espace-grand) / -2 - 1px);
     left: 0;
     right: 0;
     border-top: 2px solid var(--couleur-3);
     box-shadow: var(--ombre);
-
-    @media (700px < width <= 1080px) {
-      top: calc(var(--unite) * -4 - 1px);
-    }
-
-    @media (width <= 700px) {
-      top: calc(var(--unite) * -4 - 1px);
-    }
   }
 }
 
@@ -382,6 +374,19 @@ section {
   }
 }
 
+
+#bouton-grille {
+  position: fixed;
+  top: calc(var(--espace-petit) + var(--bouton-hauteur) + var(--unite) * 2);
+  right: calc(var(--barre-largeur) + var(--espace-petit));
+  z-index: 13;
+  isolation: isolate;
+  font-weight: normal;
+
+  @media (width <= 1080px) {
+    display: none;
+  }
+}
 
 #grille {
   position: absolute;

@@ -21,7 +21,11 @@
     width: auto;
     height: auto;
     max-height: 70vh;
-    filter: drop-shadow(0 0 calc(var(--unite) * 0.25) var(--couleur-5));
+    filter: var(--ombre-image);
+
+    &[style*="--proportion"] {
+      width: min(100%, 70vh * var(--proportion));
+    }
   }
 
   @media (width <= 1080px) {
@@ -37,7 +41,7 @@
   #carrousel {
     display: flex;
     flex-direction: column;
-    height: calc(100svh - var(--carrousel-haut, var(--contenu-debut)) - var(--unite) * 3);
+    height: calc(100svh - var(--carrousel-haut, var(--contenu-debut)) - var(--espace-grand) / 2 - var(--unite) * 2);
   }
 
   #galerie {
@@ -54,6 +58,10 @@
       max-width: 80vw;
       max-height: none;
       object-fit: contain;
+
+      &[style*="--proportion"] {
+        width: auto;
+      }
     }
 
     &.vers-gauche {
