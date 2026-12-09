@@ -36,7 +36,11 @@ header {
   padding: 0 calc(var(--barre-largeur) + var(--espace-moyen)) 0 var(--espace-moyen);
 
   & nav {
-    margin-right: var(--espace-petit);
+    margin-right: var(--espace-moyen);
+  }
+
+  &.sans-langues nav {
+    margin-right: 0;
   }
 
   & .nav-projets {
@@ -48,10 +52,6 @@ header {
       margin-block: -0.5em;
       padding-block: 0.5em;
     }
-  }
-
-  & .langues {
-    gap: var(--espace-petit);
   }
 }
 

@@ -20,6 +20,8 @@ const ajusterImagesBientot = parImage(ajusterImages);
 initialiserGrille();
 initialiserLangue();
 creerBarrePage();
+addEventListener("resize", verifierPlaceLangues);
+document.fonts.ready.then(verifierPlaceLangues);
 marquerPageActuelle();
 if (avecCartes) addEventListener("resize", ajusterImagesBientot);
 addEventListener("pageshow", evenement => {
@@ -173,6 +175,12 @@ function appliquerLangue() {
     bouton.classList.toggle("actif", bouton.dataset.langue === langue);
   });
   accorderTitres();
+  verifierPlaceLangues();
+}
+
+function verifierPlaceLangues() {
+  header.classList.remove("sans-langues");
+  if (header.scrollWidth > header.clientWidth) header.classList.add("sans-langues");
 }
 
 function accorderTitres() {
@@ -226,6 +234,7 @@ function afficherNavProjets(index) {
   });
 
   redessinerNavProjets = () => afficherNavProjets(index);
+  verifierPlaceLangues();
 }
 
 document.addEventListener("click", evenement => {

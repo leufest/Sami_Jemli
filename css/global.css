@@ -43,7 +43,7 @@ ul {
 h2 {
   font-size: var(--texte-taille-petite);
   line-height: var(--interligne-petit);
-  font-weight: bold;
+  font-style: italic;
 }
 
 a {
@@ -52,10 +52,9 @@ a {
 }
 
 a:not(.bouton, .carte-projet) {
-  --ligne-de-base: calc((var(--interligne) - 0.98em) / 2 + 0.8233em);
   text-decoration: underline 2px;
   text-underline-position: auto;
-  text-underline-offset: calc(round(var(--ligne-de-base) + var(--unite), var(--unite)) - var(--ligne-de-base) - 1px);
+  text-underline-offset: calc(var(--espace-mini) / 2);
 }
 
 button {
@@ -87,9 +86,9 @@ body::after {
   content: "";
   position: fixed;
   inset: auto 0 0;
-  height: var(--espace-petit);
+  height: var(--espace-moyen);
   z-index: 9;
-  background: linear-gradient(to bottom, transparent, var(--couleur-3));
+  background: linear-gradient(to bottom, transparent, var(--couleur-2));
   pointer-events: none;
   opacity: 0;
 }
@@ -174,6 +173,7 @@ body::after {
   background: var(--couleur-1);
   color: var(--couleur-4);
   font-size: var(--texte-taille-petite);
+  font-weight: bold;
   line-height: var(--interligne-petit);
   overflow-wrap: anywhere;
 
@@ -206,7 +206,7 @@ body::after {
   bottom: 0;
   z-index: 11;
   width: var(--barre-largeur);
-  background: var(--couleur-2);
+  background: var(--couleur-3);
   touch-action: none;
   cursor: pointer;
 
@@ -234,11 +234,19 @@ header {
   z-index: 10;
   display: flex;
   font-size: var(--texte-taille-petite);
+  font-weight: bold;
 
   & nav,
-  & .nav-projets,
-  & .langues {
+  & .nav-projets {
     display: flex;
+  }
+
+  & .langues {
+    display: grid;
+  }
+
+  &.sans-langues .langues {
+    display: none;
   }
 
   & nav {
@@ -274,9 +282,25 @@ header {
     }
   }
 
-  & [data-langue] {
-    &.actif {
+  & .texte-court {
+    display: none;
+  }
+
+  @media (width <= 700px) {
+    & .texte-long {
       display: none;
+    }
+
+    & .texte-court {
+      display: inline;
+    }
+  }
+
+  & [data-langue] {
+    grid-area: 1 / 1;
+
+    &.actif {
+      visibility: hidden;
     }
   }
 
@@ -340,7 +364,6 @@ section {
 :is(section, .partie) > h2 {
   grid-column: 1;
   align-self: start;
-  font-style: italic;
 }
 
 .partie > h2 {
