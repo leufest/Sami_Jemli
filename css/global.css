@@ -232,9 +232,8 @@ header {
   left: 0;
   right: 0;
   z-index: 10;
-  display: flex;
+  display: grid;
   font-size: var(--texte-taille-petite);
-  font-weight: bold;
 
   & nav,
   & .nav-projets {
@@ -243,14 +242,12 @@ header {
 
   & .langues {
     display: grid;
-  }
-
-  &.sans-langues .langues {
-    display: none;
+    justify-self: end;
   }
 
   & nav {
     flex: 1;
+    text-align: center;
 
     & > .actuel {
       flex: 1;
@@ -275,10 +272,11 @@ header {
     }
 
     & span {
+      --retrait: min(var(--espace-moyen), 50%);
       display: block;
       overflow: hidden;
-      text-indent: var(--espace-moyen);
-      mask-image: linear-gradient(to right, #000 calc(100% - var(--espace-moyen)), transparent);
+      text-align: center;
+      mask-image: linear-gradient(to right, #000 calc(100% - var(--retrait)), transparent calc(100% + var(--retrait) - var(--espace-moyen)));
     }
   }
 
@@ -298,6 +296,17 @@ header {
 
   & [data-langue] {
     grid-area: 1 / 1;
+    outline: 2px solid var(--couleur-4);
+    background: var(--couleur-1);
+    color: var(--couleur-4);
+    line-height: 0.98em;
+    white-space: nowrap;
+
+    @media (width > 1080px) {
+      &:hover {
+        box-shadow: var(--ombre-survol);
+      }
+    }
 
     &.actif {
       visibility: hidden;
