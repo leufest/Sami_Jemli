@@ -112,7 +112,7 @@ body::after {
   white-space: nowrap;
 }
 
-:is(header .bouton, .liste-tags > .bouton, .saucisse, body > .bouton) {
+:is(header .bouton, .liste-tags > .bouton, .saucisse) {
   position: relative;
   background: var(--couleur-1);
   color: var(--couleur-4);
@@ -374,19 +374,6 @@ section {
   }
 }
 
-
-#bouton-grille {
-  position: fixed;
-  top: calc(var(--espace-petit) + var(--bouton-hauteur) + var(--unite) * 2);
-  right: calc(var(--barre-largeur) + var(--espace-petit));
-  z-index: 13;
-  isolation: isolate;
-  font-weight: normal;
-
-  @media (width <= 1080px) {
-    display: none;
-  }
-}
 
 #grille {
   position: absolute;

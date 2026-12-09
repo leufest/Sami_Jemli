@@ -131,14 +131,8 @@ function defilerVers(element, sens, arrivee, instantane = false) {
 
 
 function initialiserGrille() {
-  const bouton = document.createElement("button");
-  bouton.type = "button";
-  bouton.id = "bouton-grille";
-  bouton.className = "bouton";
-  bouton.textContent = "grille";
-  bouton.setAttribute("aria-hidden", "true");
-  bouton.tabIndex = -1;
-  document.body.append(bouton);
+  const bouton = document.getElementById("bouton-grille");
+  if (!bouton) return;
   const calque = document.createElement("div");
   calque.id = "grille";
   document.body.append(calque);
