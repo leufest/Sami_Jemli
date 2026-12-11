@@ -410,40 +410,50 @@ section {
   bottom: calc(var(--espace-grand) / 2 + 1px + (var(--espace-moyen) - var(--header-hauteur)) / 2);
   z-index: var(--plan-defilement);
   isolation: isolate;
-  transition: width 0.5s ease-in-out;
 
   & .texte-defilement {
-    display: block;
+    display: grid;
+    grid-template-columns: 1fr;
     min-width: 0;
     overflow: hidden;
+    mask: linear-gradient(to left, transparent, #000 var(--espace-mini));
+    transition: grid-template-columns 0.5s ease-in-out;
+
+    & > span {
+      min-width: 0;
+
+      &::after {
+        content: "";
+        display: inline-block;
+        width: var(--espace-mini);
+      }
+    }
   }
 
-  & .fleche-haut,
   &.remonter .texte-defilement {
-    display: none;
+    grid-template-columns: 0fr;
   }
 
-  &.remonter .fleche-haut {
-    display: inline-block;
+  & .fleche-defilement {
+    flex: none;
+    rotate: calc(var(--demi-tours, 0) * 180deg);
+    transition: rotate 0.5s ease-in-out;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    & .texte-defilement,
+    & .fleche-defilement {
+      transition: none;
+    }
   }
 }
 
-:is(.fleche-bas, .fleche-haut) {
+.fleche-defilement {
   display: inline-block;
   width: 1em;
   height: 1em;
-  vertical-align: -0.15em;
   background: currentColor;
-  mask: var(--fleche) center / contain no-repeat;
-}
-
-.fleche-bas {
-  --fleche: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 2v12M3 9l5 5 5-5'/%3E%3C/svg%3E");
-  margin-left: 0.25em;
-}
-
-.fleche-haut {
-  --fleche: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 14V2M3 7l5-5 5 5'/%3E%3C/svg%3E");
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 2v12M3 9l5 5 5-5'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
 @media (width <= 1080px) {

@@ -317,37 +317,22 @@ function initialiserBoutonsDefilement() {
   const boutons = document.querySelectorAll(".bouton-defilement");
   if (!boutons.length) return;
   const page = document.scrollingElement;
-  const finsDefilement = new WeakMap();
-  const basculer = (bouton, remonter) => {
-    if (bouton.classList.contains("remonter") === remonter) return;
-    const avant = bouton.getBoundingClientRect().width;
-    bouton.style.width = "";
-    bouton.classList.toggle("remonter", remonter);
-    if (!avant || sansAnimation.matches) return;
-    const apres = bouton.getBoundingClientRect().width;
-    bouton.style.width = `${avant}px`;
-    bouton.offsetWidth;
-    bouton.style.width = `${apres}px`;
-    clearTimeout(finsDefilement.get(bouton));
-    finsDefilement.set(bouton, setTimeout(() => { bouton.style.width = ""; }, 600));
-  };
   let etat = null;
+  let demiTours = 0;
   const mettreAJour = () => {
     const remonter = page.scrollTop > 0;
     if (remonter === etat) return;
+    if (etat !== null || remonter) demiTours++;
     etat = remonter;
     boutons.forEach(bouton => {
-      basculer(bouton, remonter);
+      bouton.classList.toggle("remonter", remonter);
+      bouton.style.setProperty("--demi-tours", demiTours);
       if (remonter) bouton.setAttribute("aria-label", langue === "en" ? "Back to top" : "Revenir en haut");
       else bouton.removeAttribute("aria-label");
     });
   };
   addEventListener("scroll", mettreAJour, { passive: true });
   mettreAJour();
-
-  boutons.forEach(bouton => bouton.addEventListener("transitionend", evenement => {
-    if (evenement.propertyName === "width") bouton.style.width = "";
-  }));
 
   boutons.forEach(bouton => bouton.addEventListener("click", evenement => {
     evenement.preventDefault();
