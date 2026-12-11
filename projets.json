@@ -6,7 +6,7 @@
     "tags": ["identité", "édition"],
     "details": ["identité", "édition", "préparation de fichiers", "impression offset", "Photoshop", "InDesign", "Illustrator"],
     "description": "Conception et réalisation du programme des activités 2026 du Conservatoire d'espaces naturels d'Alsace. Les publics ciblés sont les membres et les nouveaux adhérents de l'association. La mise en forme utilise des pictogrammes reprenant des éléments naturels.",
-    "clients": [{ "nom": "Conservatoire d'espaces naturels Alsace", "lien": "https://www.conservatoire-sites-alsaciens.eu/" }],
+    "clients": [{ "nom": "Conservatoire d'espaces naturels Alsace" }],
     "collaborations": [{ "nom": "Iona Sagnelonge" }],
     "images": ["01.webp", "02.webp", "03.webp", "04.webp", "05.webp"],
     "en": {
@@ -23,7 +23,7 @@
     "tags": ["identité", "web"],
     "details": ["design graphique", "identité visuelle", "intégration web", "Figma", "HTML", "CSS", "JavaScript", "CMS Kirby", "web"],
     "description": "Conception et développement du site web de la CGT Spectacle. Les publics ciblés sont les membres et nouveaux adhérents du syndicat. La mise en forme reprend des éléments historiques de la charte graphique de la CGT.",
-    "clients": [{ "nom": "CGT : Confédération Générale du Travail", "lien": "https://www.cgt.fr/" }],
+    "clients": [{ "nom": "CGT : Confédération Générale du Travail" }],
     "collaborations": [{ "nom": "Quentin Astié", "lien": "https://quentinastie.space/" }],
     "lien": "https://cgtspectacle.com/",
     "images": ["01.webp", "02.webp", "03.webp", "04.webp", "05.webp", "06.webp"],

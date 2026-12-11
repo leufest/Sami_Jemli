@@ -53,6 +53,7 @@
   --couleur-3: rgb(108, 108, 10);
   --couleur-4: rgb(85, 40, 181);
   --couleur-5: rgb(0, 0, 0);
+  --couleur-6: rgb(221, 219, 222);
 
   --unite: max(6px, round(0.5vw, 1px));
 
@@ -70,14 +71,21 @@
   --interligne-grand: calc(var(--unite) * 6);
   --texte-taille-grande: calc(var(--interligne-grand) * 0.9);
 
-  --arrondi: var(--espace-petit);
+  --arrondi: calc(var(--unite) * 2);
 
   --barre-largeur: var(--espace-petit);
   --marge-gauche: var(--espace-grand);
   --marge-droite: calc(var(--barre-largeur) + var(--espace-grand));
   --header-haut: var(--espace-moyen);
-  --header-hauteur: calc(var(--texte-taille-petite) * 0.98 + var(--espace-petit) * 2);
+  --header-hauteur: round(up, calc(var(--texte-taille-petite) * 0.98 + var(--espace-mini) * 2), var(--unite));
   --contenu-debut: calc(var(--header-haut) + var(--header-hauteur) + var(--espace-grand));
+
+  --plan-degrade: 2;
+  --plan-defilement: 3;
+  --plan-barre: 4;
+  --plan-titres: 5;
+  --plan-header: 6;
+  --plan-grille: 7;
 
   --colonnes: 5;
   --gouttiere: var(--espace-petit);
@@ -94,8 +102,6 @@
     --unite: max(6px, round(0.7vw, 1px));
 
     --barre-largeur: 0px;
-    --colonnes: 1;
-    --titre-largeur: 0px;
   }
 }
 
@@ -106,6 +112,11 @@
     --barre-largeur: 0px;
     --marge-gauche: var(--espace-moyen);
     --marge-droite: var(--espace-moyen);
+  }
+}
+
+@media (width <= 1080px) {
+  :root {
     --colonnes: 1;
     --titre-largeur: 0px;
   }

@@ -1,3 +1,7 @@
+html:not(.pret) :is(#projet, #autre-projet) {
+  visibility: hidden;
+}
+
 #titre-projet {
   font-size: var(--texte-taille-grande);
   font-weight: bold;
@@ -41,7 +45,7 @@
   #carrousel {
     display: flex;
     flex-direction: column;
-    height: calc(100svh - var(--carrousel-haut, var(--contenu-debut)) - var(--espace-grand));
+    height: calc(100svh - var(--carrousel-haut, var(--contenu-debut)) - var(--espace-grand) / 2 - 1px);
   }
 
   #galerie {

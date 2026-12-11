@@ -10,7 +10,11 @@
 }
 
 :where(header, .liste-tags) .bouton {
-  padding: var(--espace-petit) var(--espace-moyen);
+  padding: var(--espace-mini) var(--espace-moyen);
+}
+
+.bouton-defilement {
+  padding: var(--espace-mini) var(--espace-petit);
 }
 
 :where(.liste-tags) .bouton {
@@ -42,9 +46,9 @@ header {
   &.sans-langues nav {
     margin-right: 0;
   }
-
   & [data-langue] {
-    padding: var(--espace-mini);
+    height: var(--header-hauteur);
+    padding-inline: var(--espace-petit);
   }
 
   & .nav-projets {
@@ -72,6 +76,10 @@ section,
 
 section {
   gap: var(--espace-grand) var(--gouttiere);
+}
+
+#presentation {
+  min-height: calc(100svh - var(--contenu-debut) - var(--espace-grand) / 2 - 1px);
 }
 
 @media (width <= 1080px) {

@@ -20,7 +20,8 @@ const ajusterImagesBientot = parImage(ajusterImages);
 initialiserGrille();
 initialiserLangue();
 creerBarrePage();
-addEventListener("resize", verifierPlaceLangues);
+initialiserBoutonsDefilement();
+addEventListener("resize", parImage(verifierPlaceLangues));
 document.fonts.ready.then(verifierPlaceLangues);
 marquerPageActuelle();
 if (avecCartes) addEventListener("resize", ajusterImagesBientot);
@@ -40,7 +41,8 @@ Promise.all([
     });
     afficherPage();
   })
-  .catch(erreur => console.error("Impossible de charger les projets :", erreur));
+  .catch(erreur => console.error("Impossible de charger les projets :", erreur))
+  .finally(() => document.documentElement.classList.add("pret"));
 
 function afficherPage() {
   if (estAccueil) {
@@ -242,6 +244,7 @@ document.addEventListener("click", evenement => {
   if (!lien || evenement.defaultPrevented || evenement.button !== 0) return;
   if (evenement.metaKey || evenement.ctrlKey || evenement.shiftKey || evenement.altKey) return;
   if (lien.target || lien.origin !== location.origin || sansAnimation.matches) return;
+  if (lien.hash && lien.pathname === location.pathname && lien.search === location.search) return;
   if (header.classList.contains("transition")) {
     evenement.preventDefault();
     return;
@@ -310,6 +313,54 @@ function transitionHeader(actuel, cible, adresse) {
 }
 
 
+function initialiserBoutonsDefilement() {
+  const boutons = document.querySelectorAll(".bouton-defilement");
+  if (!boutons.length) return;
+  const page = document.scrollingElement;
+  const finsDefilement = new WeakMap();
+  const basculer = (bouton, remonter) => {
+    if (bouton.classList.contains("remonter") === remonter) return;
+    const avant = bouton.getBoundingClientRect().width;
+    bouton.style.width = "";
+    bouton.classList.toggle("remonter", remonter);
+    if (!avant || sansAnimation.matches) return;
+    const apres = bouton.getBoundingClientRect().width;
+    bouton.style.width = `${avant}px`;
+    bouton.offsetWidth;
+    bouton.style.width = `${apres}px`;
+    clearTimeout(finsDefilement.get(bouton));
+    finsDefilement.set(bouton, setTimeout(() => { bouton.style.width = ""; }, 600));
+  };
+  let etat = null;
+  const mettreAJour = () => {
+    const remonter = page.scrollTop > 0;
+    if (remonter === etat) return;
+    etat = remonter;
+    boutons.forEach(bouton => {
+      basculer(bouton, remonter);
+      if (remonter) bouton.setAttribute("aria-label", langue === "en" ? "Back to top" : "Revenir en haut");
+      else bouton.removeAttribute("aria-label");
+    });
+  };
+  addEventListener("scroll", mettreAJour, { passive: true });
+  mettreAJour();
+
+  boutons.forEach(bouton => bouton.addEventListener("transitionend", evenement => {
+    if (evenement.propertyName === "width") bouton.style.width = "";
+  }));
+
+  boutons.forEach(bouton => bouton.addEventListener("click", evenement => {
+    evenement.preventDefault();
+    let arrivee = 0;
+    if (!bouton.classList.contains("remonter")) {
+      const cible = document.querySelector(bouton.hash);
+      arrivee = cible.getBoundingClientRect().top + page.scrollTop - parseFloat(getComputedStyle(cible).scrollMarginTop);
+      arrivee = Math.min(arrivee, page.scrollHeight - page.clientHeight);
+    }
+    defilerVers(page, "scrollTop", arrivee);
+  }));
+}
+
 function creerBarrePage() {
   const barre = document.createElement("div");
   const curseur = document.createElement("div");
@@ -326,12 +377,18 @@ function creerBarrePage() {
     return Math.max(0, Math.min(1, libre > 0 ? haut / libre : 0)) * course();
   };
 
+  let rapport, position, dessous;
   const mettreAJour = parImage(() => {
-    const c = course();
-    barre.hidden = c <= 0;
-    barre.style.setProperty("--rapport", page.clientHeight / page.scrollHeight);
-    barre.style.setProperty("--position", c > 0 ? page.scrollTop / c : 0);
-    document.documentElement.classList.toggle("contenu-dessous", page.scrollTop < c - 1);
+    const hauteur = page.scrollHeight;
+    const haut = page.scrollTop;
+    const c = Math.max(0, hauteur - page.clientHeight);
+    const nouveauRapport = page.clientHeight / hauteur;
+    const nouvellePosition = c > 0 ? haut / c : 0;
+    const nouveauDessous = haut < c - 1;
+    if (barre.hidden !== c <= 0) barre.hidden = c <= 0;
+    if (nouveauRapport !== rapport) barre.style.setProperty("--rapport", rapport = nouveauRapport);
+    if (nouvellePosition !== position) barre.style.setProperty("--position", position = nouvellePosition);
+    if (nouveauDessous !== dessous) document.documentElement.classList.toggle("contenu-dessous", dessous = nouveauDessous);
   });
 
   barre.addEventListener("pointerdown", evenement => {
@@ -378,6 +435,7 @@ function remplirCarte(carte, projet) {
     const image = document.createElement("img");
     const dimensions = miniatures[`${projet.id}/${fichier}`];
     image.loading = "lazy";
+    image.decoding = "async";
     attendreImage(image);
     image.dataset.alt = `${titre}, image ${i + 1}`;
     if (dimensions) {
@@ -498,6 +556,7 @@ function afficherGalerie(projet) {
   const carrousel = document.getElementById("carrousel");
   const images = projet.images.map((fichier, i) => {
     const image = document.createElement("img");
+    image.decoding = "async";
     attendreImage(image);
     dimensionner(image, miniatures[`${projet.id}/${fichier}`]);
     image.src = `figures/${projet.id}/${fichier}`;
@@ -507,21 +566,37 @@ function afficherGalerie(projet) {
   galerie.replaceChildren(...images);
   if (!images.length) return;
 
+  let arretsEnCache = null;
+  let cadreEnCache = null;
+  const oublier = () => {
+    arretsEnCache = null;
+    cadreEnCache = null;
+  };
+  const cadre = () => (cadreEnCache ??= galerie.getBoundingClientRect());
   const arrets = () => {
+    if (arretsEnCache) return arretsEnCache;
     const course = Math.max(0, galerie.scrollWidth - galerie.clientWidth);
-    const cadre = galerie.getBoundingClientRect();
-    const milieu = cadre.left + cadre.width / 2;
-    return images.map((image, i) => {
-      if (i === 0) return 0;
+    const { left, width } = galerie.getBoundingClientRect();
+    const milieu = left + width / 2;
+    const defile = galerie.scrollLeft;
+    return (arretsEnCache = images.map(image => {
       const r = image.getBoundingClientRect();
-      return Math.max(0, Math.min(course, galerie.scrollLeft + r.left + r.width / 2 - milieu));
-    });
+      return Math.max(0, Math.min(course, defile + r.left + r.width / 2 - milieu));
+    }));
   };
   const actuelle = () => {
-    const ecarts = arrets().map(p => Math.abs(p - galerie.scrollLeft));
-    return ecarts.indexOf(Math.min(...ecarts));
+    const defile = galerie.scrollLeft;
+    const liste = arrets();
+    let meilleure = 0;
+    liste.forEach((p, i) => {
+      if (Math.abs(p - defile) < Math.abs(liste[meilleure] - defile)) meilleure = i;
+    });
+    return meilleure;
   };
-  const allerA = i => defilerVers(galerie, "scrollLeft", arrets()[i]);
+  const allerA = i => {
+    intact = false;
+    defilerVers(galerie, "scrollLeft", arrets()[i]);
+  };
 
   const saucisses = images.map((_, i) => {
     const saucisse = document.createElement("button");
@@ -534,40 +609,59 @@ function afficherGalerie(projet) {
   const rangee = document.getElementById("saucisses-galerie");
   rangee.replaceChildren(...saucisses);
   rangee.hidden = images.length < 2;
+  let allumee = -1;
   const allumer = parImage(() => {
     const i = actuelle();
-    saucisses.forEach((saucisse, j) => saucisse.classList.toggle("actuelle", j === i));
+    if (i === allumee) return;
+    saucisses[allumee]?.classList.remove("actuelle");
+    saucisses[i].classList.add("actuelle");
+    allumee = i;
   });
 
   const placer = parImage(() => {
     carrousel.style.setProperty("--carrousel-haut", `${carrousel.getBoundingClientRect().top + scrollY}px`);
   });
 
+  let intact = true;
   const ajusterFin = parImage(() => {
-    galerie.style.paddingRight = "";
+    oublier();
+    galerie.style.paddingLeft = galerie.style.paddingRight = "";
     if (!ecranCarrousel.matches) return;
-    const marge = parseFloat(getComputedStyle(galerie).paddingRight);
-    const derniere = images.at(-1).getBoundingClientRect().width;
-    galerie.style.paddingRight = `${Math.max(marge, (galerie.clientWidth - derniere) / 2)}px`;
+    const styles = getComputedStyle(galerie);
+    const margeGauche = parseFloat(styles.paddingLeft);
+    const margeDroite = parseFloat(styles.paddingRight);
+    const largeur = galerie.clientWidth;
+    const gauche = Math.max(margeGauche, (largeur - images[0].getBoundingClientRect().width) / 2);
+    galerie.style.paddingLeft = `${gauche}px`;
+    galerie.style.paddingRight = `${Math.max(margeDroite, (largeur - images.at(-1).getBoundingClientRect().width) / 2)}px`;
+    if (intact) galerie.scrollLeft = gauche - margeGauche;
   });
 
   const sensDuClic = evenement => {
-    const cadre = galerie.getBoundingClientRect();
-    return evenement.clientX < cadre.left + cadre.width / 2 ? -1 : 1;
+    const { left, width } = cadre();
+    return evenement.clientX < left + width / 2 ? -1 : 1;
   };
 
+  let sensAffiche = 0;
   galerie.addEventListener("scroll", allumer, { passive: true });
+  addEventListener("scroll", () => { cadreEnCache = null; }, { passive: true });
   galerie.addEventListener("click", evenement => {
     if (ecranCarrousel.matches) allerA((actuelle() + sensDuClic(evenement) + images.length) % images.length);
   });
   galerie.addEventListener("pointermove", evenement => {
     const sens = sensDuClic(evenement);
+    if (sens === sensAffiche) return;
+    sensAffiche = sens;
     galerie.classList.toggle("vers-gauche", sens < 0);
     galerie.classList.toggle("vers-droite", sens > 0);
-  });
+  }, { passive: true });
+  ["wheel", "touchstart", "keydown"].forEach(type => galerie.addEventListener(type, () => { intact = false; }, { passive: true, once: true }));
+  images.forEach(image => image.addEventListener("load", oublier, { once: true }));
+  images[0].addEventListener("load", ajusterFin);
   images.at(-1).addEventListener("load", ajusterFin);
   ecranCarrousel.addEventListener("change", ajusterFin);
   addEventListener("resize", () => {
+    oublier();
     allumer();
     placer();
     ajusterFin();
