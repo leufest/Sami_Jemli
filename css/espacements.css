@@ -22,6 +22,10 @@
   & > .bouton {
     margin-bottom: var(--espace-petit);
   }
+
+  &:has(> .saut-ligne[hidden]) {
+    column-gap: var(--espace-petit);
+  }
 }
 
 .cartes {
@@ -94,7 +98,6 @@ section {
     row-gap: var(--espace-moyen);
   }
 }
-
 
 #galerie {
   gap: var(--espace-moyen);

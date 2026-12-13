@@ -390,7 +390,8 @@ function creerBarrePage() {
     const c = Math.max(0, hauteur - page.clientHeight);
     const nouveauRapport = page.clientHeight / hauteur;
     const nouvellePosition = c > 0 ? haut / c : 0;
-    const nouveauDessous = haut < c - 1;
+    // Sur téléphone, clientHeight ne compte pas la place libérée par la barre d'adresse repliée, innerHeight si.
+    const nouveauDessous = haut < hauteur - innerHeight - 1;
     if (barre.hidden !== c <= 0) barre.hidden = c <= 0;
     if (nouveauRapport !== rapport) barre.style.setProperty("--rapport", rapport = nouveauRapport);
     if (nouvellePosition !== position) barre.style.setProperty("--position", position = nouvellePosition);

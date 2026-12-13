@@ -387,6 +387,10 @@ section {
     right: 0;
     border-top: 2px solid var(--couleur-3);
     box-shadow: var(--ombre);
+
+    @media (width <= 1080px) {
+      top: calc((var(--espace-petit) + 2px) * -1);
+    }
   }
 }
 
