@@ -17,15 +17,10 @@
 
 #liste-tags {
   /* Une marge sous les boutons plutôt qu'un row-gap, qui s'ajouterait aussi autour de la ligne vide du saut. */
-  margin-bottom: calc(var(--espace-mini) * -1);
+  margin-bottom: calc(var(--espace-petit) * -1);
 
   & > .bouton {
-    margin-bottom: var(--espace-mini);
-  }
-
-  /* La ligne du saut complète la marge des mots-clés pour séparer les deux listes d'un espace moyen. */
-  & .saut-ligne {
-    height: calc(var(--espace-moyen) - var(--espace-mini));
+    margin-bottom: var(--espace-petit);
   }
 }
 

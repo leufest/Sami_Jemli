@@ -31,6 +31,10 @@ body {
   background: var(--couleur-1);
 }
 
+html:not(.pret) body {
+  visibility: hidden;
+}
+
 h1, h2, h3, p, ul, li, a, button {
   font: inherit;
   color: inherit;

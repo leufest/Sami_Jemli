@@ -1,7 +1,3 @@
-html:not(.pret) :is(#projet, #autre-projet) {
-  visibility: hidden;
-}
-
 #titre-projet {
   font-size: var(--texte-taille-grande);
   font-weight: bold;

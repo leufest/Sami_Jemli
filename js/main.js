@@ -25,6 +25,7 @@ addEventListener("resize", parImage(verifierPlaceLangues));
 document.fonts.ready.then(verifierPlaceLangues);
 marquerPageActuelle();
 if (avecCartes) addEventListener("resize", ajusterImagesBientot);
+if (estAccueil) new ResizeObserver(placerSautTags).observe(document.getElementById("liste-tags"));
 if (estAccueil) suivreEcartAncre(document.getElementById("tags"), document.getElementById("projets"), document.getElementById("tags"));
 if (estProjet) suivreEcartAncre(document.getElementById("partie-tags"), document.getElementById("autre-projet"), document.getElementById("projet"));
 addEventListener("pageshow", evenement => {
@@ -34,6 +35,8 @@ addEventListener("pageshow", evenement => {
 Promise.all([
   fetch("projets.json").then(reponse => reponse.json()),
   avecCartes ? fetch("figures/miniatures.json").then(reponse => reponse.json()).catch(() => ({})) : {},
+  // Les largeurs du header se mesurent avec la police définitive, pas avec celle de secours.
+  Promise.all([document.fonts.load("1em Literata"), document.fonts.load("italic 1em Literata")]).catch(() => {}),
 ])
   .then(([donnees, dimensions]) => {
     projets = donnees;
@@ -46,7 +49,8 @@ Promise.all([
     document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
   })
   .catch(erreur => console.error("Impossible de charger les projets :", erreur))
-  .finally(() => document.documentElement.classList.add("pret"));
+  // Une image plus tard, après les ajustements prévus par parImage, pour tout montrer déjà en place.
+  .finally(() => requestAnimationFrame(() => document.documentElement.classList.add("pret")));
 
 function afficherPage() {
   if (estAccueil) {
@@ -480,6 +484,7 @@ function afficherTags() {
   saut.className = "saut-ligne";
   boutons.splice(categories.length, 0, saut);
   document.getElementById("liste-tags").replaceChildren(...boutons);
+  placerSautTags();
 
   filtrer(tags.includes(tagActif) ? tagActif : null);
 }
@@ -490,6 +495,18 @@ function suivreEcartAncre(ancre, derniere, contenu) {
     const ecart = derniere.getBoundingClientRect().top - ancre.getBoundingClientRect().top;
     document.documentElement.style.setProperty("--ecart-ancre", `${ecart}px`);
   }).observe(contenu);
+}
+
+// Mots-clés et années vont chacun sur leur ligne, sauf si l'une des deux listes doit déjà passer à la ligne :
+// alors elles se suivent sans saut.
+function placerSautTags() {
+  const saut = document.querySelector("#liste-tags > .saut-ligne");
+  if (!saut) return;
+  const surUneLigne = boutons => new Set(boutons.map(bouton => bouton.offsetTop)).size <= 1;
+  const tous = [...saut.parentElement.children];
+  const position = tous.indexOf(saut);
+  saut.hidden = false;
+  saut.hidden = !(surUneLigne(tous.slice(0, position)) && surUneLigne(tous.slice(position + 1)));
 }
 
 function filtrer(tag) {
