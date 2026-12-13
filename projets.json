@@ -26,7 +26,7 @@
     "clients": [{ "nom": "CGT : Confédération Générale du Travail" }],
     "collaborations": [{ "nom": "Quentin Astié", "lien": "https://quentinastie.space/" }],
     "lien": "https://cgtspectacle.com/",
-    "images": ["01.webp", "02.webp", "03.webp", "04.webp", "05.webp", "06.webp"],
+    "images": ["navigation.mp4", "01.webp", "02.webp", "03.webp", "04.webp", "05.webp", "06.webp"],
     "en": {
       "titre": "Website for CGT Spectacle",
       "annee": "2026",

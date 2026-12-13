@@ -102,7 +102,20 @@ function lienExterne(adresse, nom) {
 
 function attendreImage(image) {
   image.classList.add("en-attente");
-  image.addEventListener("load", () => image.classList.remove("en-attente"), { once: true });
+  image.addEventListener(evenementCharge(image), () => image.classList.remove("en-attente"), { once: true });
+}
+
+function evenementCharge(media) {
+  return media instanceof HTMLVideoElement ? "loadeddata" : "load";
+}
+
+function estVideo(fichier) {
+  return /\.(mp4|webm)$/i.test(fichier);
+}
+
+// Une vidéo a pour affiche une image du même nom en .webp, qui sert aussi de miniature dans les cartes.
+function affiche(fichier) {
+  return fichier.replace(/\.(mp4|webm)$/i, ".webp");
 }
 
 function dimensionner(image, dimensions) {
@@ -424,7 +437,7 @@ function remplirCarte(carte, projet) {
   carte.href = lienProjet(projet);
   h3.textContent = titre;
   bande.className = "carte-images";
-  bande.append(...projet.images.map((fichier, i) => {
+  bande.append(...projet.images.map(affiche).map((fichier, i) => {
     const image = document.createElement("img");
     const dimensions = miniatures[`${projet.id}/${fichier}`];
     image.loading = "lazy";
@@ -563,7 +576,7 @@ function afficherProjet() {
     return element;
   }));
 
-  if (!document.querySelector("#galerie img")) afficherGalerie(projet);
+  if (!document.querySelector("#galerie > *")) afficherGalerie(projet);
   afficherNavProjets(index);
   remplirCarte(document.querySelector("#autre-projet .carte-projet"), projets[(index + 1) % projets.length]);
   ajusterImages();
@@ -573,12 +586,21 @@ function afficherGalerie(projet) {
   const galerie = document.getElementById("galerie");
   const carrousel = document.getElementById("carrousel");
   const images = projet.images.map((fichier, i) => {
-    const image = document.createElement("img");
-    image.decoding = "async";
+    const video = estVideo(fichier);
+    const image = document.createElement(video ? "video" : "img");
     attendreImage(image);
-    dimensionner(image, miniatures[`${projet.id}/${fichier}`]);
+    dimensionner(image, miniatures[`${projet.id}/${affiche(fichier)}`]);
+    if (video) {
+      image.muted = image.loop = image.playsInline = true;
+      image.autoplay = !sansAnimation.matches;
+      image.controls = sansAnimation.matches;
+      image.poster = `figures/${projet.id}/${affiche(fichier)}`;
+      image.setAttribute("aria-label", `${projet.titre}, vidéo ${i + 1}`);
+    } else {
+      image.decoding = "async";
+      image.alt = `${projet.titre}, image ${i + 1}`;
+    }
     image.src = `figures/${projet.id}/${fichier}`;
-    image.alt = `${projet.titre}, image ${i + 1}`;
     return image;
   });
   galerie.replaceChildren(...images);
@@ -674,9 +696,9 @@ function afficherGalerie(projet) {
     galerie.classList.toggle("vers-droite", sens > 0);
   }, { passive: true });
   ["wheel", "touchstart", "keydown"].forEach(type => galerie.addEventListener(type, () => { intact = false; }, { passive: true, once: true }));
-  images.forEach(image => image.addEventListener("load", oublier, { once: true }));
-  images[0].addEventListener("load", ajusterFin);
-  images.at(-1).addEventListener("load", ajusterFin);
+  images.forEach(image => image.addEventListener(evenementCharge(image), oublier, { once: true }));
+  images[0].addEventListener(evenementCharge(images[0]), ajusterFin);
+  images.at(-1).addEventListener(evenementCharge(images.at(-1)), ajusterFin);
   ecranCarrousel.addEventListener("change", ajusterFin);
   addEventListener("resize", () => {
     oublier();

@@ -68,12 +68,13 @@ button {
   cursor: pointer;
 }
 
-img {
+img,
+video {
   display: block;
   max-width: 100%;
 }
 
-img.en-attente {
+:is(img, video).en-attente {
   background: var(--couleur-2);
   filter: var(--ombre-image);
   color: transparent;
