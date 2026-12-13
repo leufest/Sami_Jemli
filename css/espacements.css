@@ -20,7 +20,7 @@
 }
 
 .carte-projet {
-  padding: var(--espace-petit) var(--espace-moyen);
+  padding: var(--espace-petit);
 
   & .carte-images {
     margin-top: var(--espace-mini);
