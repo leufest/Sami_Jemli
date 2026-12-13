@@ -9,15 +9,8 @@
   margin-top: var(--espace-petit);
 }
 
-:where(header, .liste-tags) .bouton {
-  padding: var(--espace-mini) var(--espace-moyen);
-}
-
+:where(header, .liste-tags) .bouton,
 .bouton-defilement {
-  padding: var(--espace-mini) var(--espace-petit);
-}
-
-:where(.liste-tags) .bouton {
   padding: var(--espace-mini) var(--espace-petit);
 }
 
@@ -66,7 +59,7 @@ header {
 
 main {
   gap: var(--espace-grand);
-  padding: var(--contenu-debut) var(--marge-droite) var(--espace-grand) var(--marge-gauche);
+  padding: var(--contenu-debut) var(--marge-droite) var(--contenu-fin) var(--marge-gauche);
 }
 
 section,
@@ -92,6 +85,17 @@ section {
 
 #galerie {
   gap: var(--espace-moyen);
+}
+
+/* Assez de page sous la partie tags pour qu'elle puisse défiler jusqu'à --contenu-debut, même avec peu de contenu après elle. */
+#projets,
+#autre-projet {
+  min-height: calc(100lvh - var(--contenu-debut) - var(--ecart-ancre, 0px) - var(--contenu-fin));
+}
+
+#informations .texte {
+  display: grid;
+  gap: var(--espace-petit);
 }
 
 @media (width > 1080px) and (not (max-aspect-ratio: 1/1)) {

@@ -407,7 +407,7 @@ section {
   height: var(--header-hauteur);
   position: fixed;
   right: calc(var(--barre-largeur) + var(--espace-moyen));
-  bottom: calc(var(--espace-grand) / 2 + 1px + (var(--espace-moyen) - var(--header-hauteur)) / 2);
+  bottom: var(--defilement-bas);
   z-index: var(--plan-defilement);
   isolation: isolate;
 
@@ -457,10 +457,6 @@ section {
 }
 
 @media (width <= 1080px) {
-  #voir-description {
-    display: none;
-  }
-
   :where(section > *, .partie > *) {
     grid-column: 1;
   }

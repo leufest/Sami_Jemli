@@ -79,6 +79,9 @@
   --header-haut: var(--espace-moyen);
   --header-hauteur: round(up, calc(var(--texte-taille-petite) * 0.98 + var(--espace-mini) * 2), var(--unite));
   --contenu-debut: calc(var(--header-haut) + var(--header-hauteur) + var(--espace-grand));
+  /* Centre le bouton de défilement sur la ligne de séparation entre deux sections. */
+  --defilement-bas: calc(var(--espace-grand) / 2 + 1px + (var(--espace-moyen) - var(--header-hauteur)) / 2);
+  --contenu-fin: calc(var(--defilement-bas) + var(--header-hauteur) + var(--espace-moyen));
 
   --plan-degrade: 2;
   --plan-defilement: 3;

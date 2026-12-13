@@ -25,6 +25,8 @@ addEventListener("resize", parImage(verifierPlaceLangues));
 document.fonts.ready.then(verifierPlaceLangues);
 marquerPageActuelle();
 if (avecCartes) addEventListener("resize", ajusterImagesBientot);
+if (estAccueil) suivreEcartAncre(document.getElementById("tags"), document.getElementById("projets"), document.getElementById("tags"));
+if (estProjet) suivreEcartAncre(document.getElementById("partie-tags"), document.getElementById("autre-projet"), document.getElementById("projet"));
 addEventListener("pageshow", evenement => {
   if (evenement.persisted) redessinerNavProjets?.();
 });
@@ -40,6 +42,8 @@ Promise.all([
       if (projet.en?.annee) TAGS_EN[projet.annee] = projet.en.annee;
     });
     afficherPage();
+    // Le navigateur a visé l'ancre avant que les projets n'allongent la page, et il s'est arrêté trop tôt.
+    document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
   })
   .catch(erreur => console.error("Impossible de charger les projets :", erreur))
   .finally(() => document.documentElement.classList.add("pret"));
@@ -474,6 +478,14 @@ function afficherTags() {
   }));
 
   filtrer(tags.includes(tagActif) ? tagActif : null);
+}
+
+// La hauteur minimale de la dernière section en dépend, pour que l'ancre puisse toujours remonter sous le header.
+function suivreEcartAncre(ancre, derniere, contenu) {
+  new ResizeObserver(() => {
+    const ecart = derniere.getBoundingClientRect().top - ancre.getBoundingClientRect().top;
+    document.documentElement.style.setProperty("--ecart-ancre", `${ecart}px`);
+  }).observe(contenu);
 }
 
 function filtrer(tag) {
