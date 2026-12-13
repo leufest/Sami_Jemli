@@ -467,7 +467,7 @@ function afficherTags() {
     .sort((a, b) => b.replace(/\D/g, "") - a.replace(/\D/g, ""));
   const tags = [...categories, ...annees];
 
-  document.getElementById("liste-tags").replaceChildren(...tags.map(tag => {
+  const boutons = tags.map(tag => {
     const bouton = document.createElement("button");
     bouton.type = "button";
     bouton.className = "bouton";
@@ -475,7 +475,11 @@ function afficherTags() {
     bouton.textContent = nomTag(tag);
     bouton.addEventListener("click", () => filtrer(tag === tagActif ? null : tag));
     return bouton;
-  }));
+  });
+  const saut = document.createElement("span");
+  saut.className = "saut-ligne";
+  boutons.splice(categories.length, 0, saut);
+  document.getElementById("liste-tags").replaceChildren(...boutons);
 
   filtrer(tags.includes(tagActif) ? tagActif : null);
 }

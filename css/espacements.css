@@ -15,15 +15,28 @@
 }
 
 
+#liste-tags {
+  /* Une marge sous les boutons plutôt qu'un row-gap, qui s'ajouterait aussi autour de la ligne vide du saut. */
+  margin-bottom: calc(var(--espace-mini) * -1);
+
+  & > .bouton {
+    margin-bottom: var(--espace-mini);
+  }
+}
+
 .cartes {
   gap: var(--espace-moyen);
 }
 
 .carte-projet {
-  padding: var(--espace-petit);
+  padding-block: var(--espace-petit);
+
+  & h3 {
+    padding-inline: var(--espace-petit);
+  }
 
   & .carte-images {
-    margin-top: var(--espace-mini);
+    margin: var(--espace-mini) var(--espace-moyen) 0;
     gap: var(--espace-petit);
   }
 }
@@ -33,7 +46,7 @@ header {
   padding: 0 calc(var(--barre-largeur) + var(--espace-moyen)) 0 var(--espace-moyen);
 
   & nav {
-    margin-right: var(--espace-petit);
+    margin-right: var(--espace-moyen);
   }
 
   &.sans-langues nav {

@@ -157,6 +157,10 @@ body::after {
   display: flex;
   flex-wrap: wrap;
   isolation: isolate;
+
+  & .saut-ligne {
+    flex-basis: 100%;
+  }
 }
 
 
