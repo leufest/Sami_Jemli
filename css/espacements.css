@@ -22,6 +22,11 @@
   & > .bouton {
     margin-bottom: var(--espace-mini);
   }
+
+  /* La ligne du saut complète la marge des mots-clés pour séparer les deux listes d'un espace moyen. */
+  & .saut-ligne {
+    height: calc(var(--espace-moyen) - var(--espace-mini));
+  }
 }
 
 .cartes {
