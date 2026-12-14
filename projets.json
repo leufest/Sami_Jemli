@@ -42,7 +42,7 @@
     "details": ["dessin", "narration", "didactique", "numérique et arts plastiques", "milieu associatif"],
     "description": "Encadrement et création de plusieurs ateliers pédagogiques de façon hebdomadaire depuis 2024. Les Ateliers Geeks sont une association qui organise des cours créatifs liés à la culture numérique pour un public de 6 à 18 ans.",
     "clients": [{ "nom": "Ateliers Geeks", "lien": "https://www.ateliersgeeks.com/" }],
-    "images": ["01.webp", "02.webp", "03.webp", "04.webp"],
+    "images": ["01.webp", "corps.mp4", "02.webp", "mains.mp4", "03.webp", "outil.mp4", "04.webp"],
     "en": {
       "titre": "Ateliers Geeks",
       "annee": "2024",
@@ -103,7 +103,7 @@
     "tags": ["édition", "illustration"],
     "details": ["édition", "risographie", "dessin"],
     "description": "Livre illustré sur la thématique du jeu, du hasard et du contrôle.",
-    "images": ["01.webp", "02.webp", "03.webp", "04.webp", "05.webp", "06.webp", "07.webp", "08.webp"],
+    "images": ["01.webp", "animation.webp", "02.webp", "03.webp", "04.webp", "05.webp", "06.webp"],
     "en": {
       "titre": "A book about dice",
       "annee": "2024",
@@ -125,6 +125,21 @@
       "annee": "2026",
       "details": ["publishing", "Kirby CMS", "HTML", "CSS", "JavaScript"],
       "description": "The magazine is about digital culture and is commissioned by ENSAD. The design draws on the Minitel, electronic components and computer interfaces."
+    }
+  },
+  {
+    "id": "heros",
+    "titre": "HÉROS",
+    "annee": "2020",
+    "tags": ["édition", "illustration"],
+    "details": ["édition", "leporello", "impression"],
+    "description": "Livre-jeu dans lequel vous affrontez le narrateur. Face à des dilemmes, la bonne réponse évidente ne sera pas forcément la bonne. Le narrateur se languira de vos erreurs.",
+    "images": ["01.webp", "02.webp", "03.webp", "04.webp", "05.webp", "06.webp", "07.webp", "08.webp"],
+    "en": {
+      "titre": "HÉROS",
+      "annee": "2020",
+      "details": ["publishing", "leporello", "printing"],
+      "description": "A gamebook in which you face off against the narrator. Confronted with dilemmas, the obvious right answer won't necessarily be the right one. The narrator will relish your mistakes."
     }
   },
   {

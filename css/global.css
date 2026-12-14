@@ -209,7 +209,7 @@ body::after {
     overflow: hidden;
   }
 
-  & img {
+  & :is(img, video) {
     flex: none;
     width: auto;
     height: var(--espace-grand);
@@ -459,6 +459,16 @@ section {
       transition: none;
     }
   }
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+/* Ce bouton ne sert qu'à remonter : sa flèche pointe toujours vers le haut, sans tourner. */
+#remonter .fleche-defilement {
+  rotate: 0.5turn;
+  transition: none;
 }
 
 .fleche-defilement {

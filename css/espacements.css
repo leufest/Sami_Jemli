@@ -88,10 +88,6 @@ section {
   gap: var(--espace-grand) var(--gouttiere);
 }
 
-#presentation {
-  min-height: calc(100svh - var(--contenu-debut) - var(--espace-grand) / 2 - 1px);
-}
-
 @media (width <= 1080px) {
   .partie,
   section:has(> h2) {

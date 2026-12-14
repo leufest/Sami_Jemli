@@ -348,6 +348,7 @@ function initialiserBoutonsDefilement() {
     boutons.forEach(bouton => {
       bouton.classList.toggle("remonter", remonter);
       bouton.style.setProperty("--demi-tours", demiTours);
+      if (bouton.id === "remonter") bouton.hidden = !remonter;
       if (remonter) bouton.setAttribute("aria-label", langue === "en" ? "Back to top" : "Revenir en haut");
       else bouton.removeAttribute("aria-label");
     });
@@ -438,12 +439,24 @@ function remplirCarte(carte, projet) {
   carte.href = lienProjet(projet);
   h3.textContent = titre;
   bande.className = "carte-images";
-  bande.append(...projet.images.map(affiche).map((fichier, i) => {
-    const image = document.createElement("img");
+  bande.append(...projet.images.map((original, i) => {
+    const fichier = affiche(original);
     const dimensions = miniatures[`${projet.id}/${fichier}`];
+    // Sans miniature, une vidéo resterait à sa taille d'origine : on garde alors son affiche.
+    const video = estVideo(original) && !sansAnimation.matches && dimensions;
+    const image = document.createElement(video ? "video" : "img");
+    attendreImage(image);
+    if (video) {
+      image.muted = image.loop = image.playsInline = image.autoplay = true;
+      image.poster = `figures/${projet.id}/petites/${fichier}`;
+      image.setAttribute("aria-label", `${titre}, vidéo ${i + 1}`);
+      image.dataset.src = `figures/${projet.id}/petites/${original}`;
+      [image.width, image.height] = dimensions;
+      image.style.aspectRatio = `${dimensions[0]} / ${dimensions[1]}`;
+      return image;
+    }
     image.loading = "lazy";
     image.decoding = "async";
-    attendreImage(image);
     image.dataset.alt = `${titre}, image ${i + 1}`;
     if (dimensions) {
       image.dataset.src = `figures/${projet.id}/petites/${fichier}`;
@@ -472,7 +485,7 @@ function ajusterImages() {
     .forEach(image => { image.hidden = true; });
   bandes.forEach(({ images }) => images.forEach(image => {
     if (!image.hidden && !image.src) {
-      image.alt = image.dataset.alt;
+      if (image.dataset.alt) image.alt = image.dataset.alt;
       image.src = image.dataset.src;
     }
   }));
