@@ -24,8 +24,8 @@ body {
   font-family: "Literata", Georgia, serif;
   font-size: var(--texte-taille-petite);
   line-height: var(--interligne-petit);
-  color: var(--couleur-3);
-  background: var(--couleur-2);
+  color: var(--couleur-2);
+  background: var(--couleur-1);
 }
 
 html:not(.pret) body {
@@ -72,7 +72,7 @@ video {
 }
 
 :is(img, video).en-attente {
-  background: var(--couleur-2);
+  background: var(--couleur-1);
   filter: var(--ombre-image);
   color: transparent;
   font-size: 0;
@@ -80,8 +80,8 @@ video {
 
 ::selection {
   background: var(--couleur-4);
-  color: var(--couleur-2);
-  text-shadow: 0 0 var(--unite) var(--couleur-2);
+  color: var(--couleur-1);
+  text-shadow: 0 0 var(--unite) var(--couleur-1);
 }
 
 
@@ -94,7 +94,7 @@ video {
 }
 
 :is(header .bouton, .liste-tags > .bouton, .bouton-defilement, .saucisse) {
-  --fond-bouton: var(--couleur-2);
+  --fond-bouton: var(--couleur-1);
   --plan-base: var(--plan-boutons);
   position: relative;
   z-index: calc(var(--plan-base) + 4);
@@ -117,10 +117,6 @@ video {
       outline: 2px solid var(--couleur-4);
       pointer-events: none;
     }
-
-    &.saucisse::before {
-      outline: none;
-    }
   }
 
   &.bouton-defilement {
@@ -132,7 +128,7 @@ video {
   &:is(.actif, .actuel, .arrivant, .actuelle) {
     --fond-bouton: var(--couleur-4);
     z-index: calc(var(--plan-base) + 1);
-    color: var(--couleur-2);
+    color: var(--couleur-1);
     box-shadow: var(--ombre-halo);
 
     &:is(header *) {
@@ -183,7 +179,7 @@ video {
   min-width: 0;
   border-radius: var(--arrondi);
   outline: 2px solid var(--couleur-4);
-  background: var(--couleur-2);
+  background: var(--couleur-1);
   color: var(--couleur-4);
   font-size: var(--texte-taille-petite);
   line-height: var(--interligne-petit);
@@ -233,7 +229,7 @@ video {
   bottom: 0;
   z-index: var(--plan-barre);
   width: var(--barre-largeur);
-  background: var(--couleur-3);
+  background: var(--couleur-2);
   touch-action: none;
   cursor: pointer;
 
@@ -331,7 +327,7 @@ header {
   & [data-langue] {
     grid-area: 1 / 1;
     outline: 2px solid var(--couleur-4);
-    background: var(--couleur-2);
+    background: var(--couleur-1);
     color: var(--couleur-4);
     line-height: calc(var(--header-hauteur) - var(--espace-mini) * 2);
     white-space: nowrap;
@@ -364,7 +360,7 @@ header {
 main {
   display: flex;
   flex-direction: column;
-  background: var(--couleur-1);
+  background: var(--couleur-3);
 
   & img {
     filter: drop-shadow(var(--ombre));
@@ -386,7 +382,7 @@ section:has(> h2) {
 .partie,
 section:has(> h2),
 #titre-projet {
-  background: var(--couleur-1);
+  background: var(--couleur-3);
 }
 
 .partie:nth-child(odd of .partie:not([hidden])),

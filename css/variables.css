@@ -49,12 +49,16 @@
 
 :root {
   --picto-fleche: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath vector-effect='non-scaling-stroke' d='M2 8h12M9 3l5 5-5 5'/%3E%3C/svg%3E");
-  --couleur-1: #dee2e3;
-  --couleur-6: #cfd5d6;
-  --couleur-2: rgb(255, 255, 255);
-  --couleur-3: rgb(108, 108, 10);
-  --couleur-4: rgb(85, 40, 181);
+  
+  --couleur-1: rgb(255, 255, 255);
   --couleur-5: rgb(0, 0, 0);
+
+  --couleur-2: rgb(108, 108, 10);
+  --couleur-4: rgb(85, 40, 181);
+
+  --couleur-3: rgb(225, 225, 225);
+  --couleur-6: rgb(240, 240, 240);
+
 
   --unite: max(6px, round(0.5vw, 1px));
 
@@ -91,7 +95,7 @@
   --colonne-largeur: calc((100vw - var(--marge-gauche) - var(--marge-droite) - var(--gouttiere) * (var(--colonnes) - 1)) / var(--colonnes));
   --titre-largeur: calc(var(--colonne-largeur) + var(--gouttiere));
 
-  --ombre: 0 0 calc(var(--unite) * 0.5) var(--couleur-1);
+  --ombre: 0 0 calc(var(--unite) * 0.5) var(--couleur-3);
   --ombre-image: drop-shadow(0 0 calc(var(--unite) * 0.25) var(--couleur-5));
   --ombre-halo:
     0 0 calc(var(--espace-petit) / 4) calc(2px + var(--espace-petit) * 0.125) var(--couleur-4),
