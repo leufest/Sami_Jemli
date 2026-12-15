@@ -6,10 +6,6 @@
 
 * {
   scrollbar-width: none;
-
-  &::-webkit-scrollbar {
-    display: none;
-  }
 }
 
 [hidden] {
@@ -173,6 +169,12 @@ body::after {
   display: grid;
 }
 
+@keyframes apparition {
+  from {
+    visibility: hidden;
+  }
+}
+
 .carte-projet {
   position: relative;
   display: flex;
@@ -185,6 +187,10 @@ body::after {
   font-size: var(--texte-taille-petite);
   line-height: var(--interligne-petit);
   overflow-wrap: anywhere;
+
+  &.apparition {
+    animation: apparition 0s calc((var(--rang) + 1) * 0.1s) both;
+  }
 
   @media (width > 1080px) {
     &:hover {
@@ -262,13 +268,10 @@ header {
   }
 
   & .langues {
+    position: absolute;
     display: grid;
-    align-self: center;
   }
 
-  &.sans-langues .langues {
-    display: none;
-  }
   & nav {
     flex: 1;
     text-align: center;
@@ -382,15 +385,11 @@ section {
   &::before {
     content: "";
     position: absolute;
-    top: calc(var(--espace-grand) / -2 - 1px);
+    top: calc(var(--filet-ecart) * -1);
     left: 0;
     right: 0;
     border-top: 2px solid var(--couleur-3);
     box-shadow: var(--ombre);
-
-    @media (width <= 1080px) {
-      top: calc((var(--espace-petit) + 2px) * -1);
-    }
   }
 }
 
@@ -459,13 +458,8 @@ section {
       transition: none;
     }
   }
-
-  &[hidden] {
-    display: none;
-  }
 }
 
-/* Ce bouton ne sert qu'à remonter : sa flèche pointe toujours vers le haut, sans tourner. */
 #remonter .fleche-defilement {
   rotate: 0.5turn;
   transition: none;
@@ -486,29 +480,5 @@ section {
 
   :is(section, .partie) > h2 {
     grid-row: auto;
-  }
-}
-
-
-#grille {
-  position: absolute;
-  inset: 0;
-  z-index: var(--plan-grille);
-  display: none;
-  pointer-events: none;
-  background: linear-gradient(to bottom, rgb(255 0 128 / 0.5) 1px, transparent 1px) 0 0 / 100% var(--unite);
-
-  .grille-visible & {
-    display: block;
-  }
-
-  &::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: var(--marge-gauche);
-    right: var(--marge-droite);
-    background: linear-gradient(to right, rgb(255 0 128 / 0.12) var(--colonne-largeur), transparent 0) 0 0 / calc(var(--colonne-largeur) + var(--gouttiere)) 100%;
   }
 }

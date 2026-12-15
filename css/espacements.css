@@ -16,7 +16,6 @@
 
 
 #liste-tags {
-  /* Une marge sous les boutons plutôt qu'un row-gap, qui s'ajouterait aussi autour de la ligne vide du saut. */
   margin-bottom: calc(var(--espace-petit) * -1);
 
   & > .bouton {
@@ -49,13 +48,11 @@
 header {
   padding: 0 calc(var(--barre-largeur) + var(--espace-moyen)) 0 var(--espace-moyen);
 
-  & nav {
-    margin-right: var(--espace-moyen);
+  & .langues {
+    top: calc(100% + var(--espace-petit));
+    right: calc(var(--barre-largeur) + var(--espace-moyen));
   }
 
-  &.sans-langues nav {
-    margin-right: 0;
-  }
   & [data-langue] {
     height: var(--header-hauteur);
     padding-inline: var(--espace-petit);
@@ -99,10 +96,12 @@ section {
   gap: var(--espace-moyen);
 }
 
-/* Assez de page sous la partie tags pour qu'elle puisse défiler jusqu'à --contenu-debut, même avec peu de contenu après elle. */
-#projets,
 #autre-projet {
   min-height: calc(100lvh - var(--contenu-debut) - var(--ecart-ancre, 0px) - var(--contenu-fin));
+}
+
+#projets {
+  min-height: calc(100vh - var(--filet-ecart) - var(--contenu-fin));
 }
 
 #informations .texte {

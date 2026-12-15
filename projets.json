@@ -26,7 +26,7 @@
     "clients": [{ "nom": "CGT : Confédération Générale du Travail" }],
     "collaborations": [{ "nom": "Quentin Astié", "lien": "https://quentinastie.space/" }],
     "lien": "https://cgtspectacle.com/",
-    "images": ["navigation.mp4", "01.webp", "02.webp", "03.webp", "04.webp", "05.webp", "06.webp"],
+    "images": ["navigation.mp4", "01.webp", "02.webp", "03.webp", "04.webp", "06.webp"],
     "en": {
       "titre": "Website for CGT Spectacle",
       "annee": "2026",
@@ -103,7 +103,7 @@
     "tags": ["édition", "illustration"],
     "details": ["édition", "risographie", "dessin"],
     "description": "Livre illustré sur la thématique du jeu, du hasard et du contrôle.",
-    "images": ["01.webp", "animation.webp", "02.webp", "03.webp", "04.webp", "05.webp", "06.webp"],
+    "images": ["01.webp", "02.webp", "animation.webp", "03.webp", "04.webp", "05.webp", "06.webp"],
     "en": {
       "titre": "A book about dice",
       "annee": "2024",

@@ -74,21 +74,20 @@
   --arrondi: calc(var(--unite) * 2);
 
   --barre-largeur: var(--espace-petit);
-  --marge-gauche: var(--espace-grand);
-  --marge-droite: calc(var(--barre-largeur) + var(--espace-grand));
+  --marge-gauche: calc(var(--espace-moyen) + var(--espace-petit));
+  --marge-droite: calc(var(--barre-largeur) + var(--espace-moyen) + var(--espace-petit));
   --header-haut: var(--espace-moyen);
   --header-hauteur: round(up, calc(var(--texte-taille-petite) * 0.98 + var(--espace-mini) * 2), var(--unite));
   --contenu-debut: calc(var(--header-haut) + var(--header-hauteur) + var(--espace-grand));
-  /* Centre le bouton de défilement sur la ligne de séparation entre deux sections. */
   --defilement-bas: calc(var(--espace-grand) / 2 + 1px + (var(--espace-moyen) - var(--header-hauteur)) / 2);
   --contenu-fin: calc(var(--defilement-bas) + var(--header-hauteur) + var(--espace-moyen));
+  --filet-ecart: calc(var(--espace-grand) / 2 + 1px);
 
   --plan-degrade: 2;
   --plan-defilement: 3;
   --plan-barre: 4;
   --plan-titres: 5;
   --plan-header: 6;
-  --plan-grille: 7;
 
   --colonnes: 5;
   --gouttiere: var(--espace-petit);
@@ -122,5 +121,6 @@
   :root {
     --colonnes: 1;
     --titre-largeur: 0px;
+    --filet-ecart: calc(var(--espace-petit) + 2px);
   }
 }
