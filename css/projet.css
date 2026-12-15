@@ -5,10 +5,6 @@
 
   @media (width > 1080px) {
     display: none;
-
-    & + .partie::before {
-      content: none;
-    }
   }
 }
 
@@ -16,6 +12,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  container-type: inline-size;
 
   & :is(img, video) {
     width: auto;
@@ -24,7 +21,8 @@
     filter: var(--ombre-image);
 
     &[style*="--proportion"] {
-      width: min(100%, 70vh * var(--proportion));
+      width: auto;
+      height: round(down, min(100cqi / var(--proportion), 70vh), var(--unite));
     }
   }
 
@@ -41,7 +39,7 @@
   #carrousel {
     display: flex;
     flex-direction: column;
-    height: calc(100svh - var(--carrousel-haut, var(--contenu-debut)) - var(--espace-grand) / 2 - 1px);
+    height: round(down, 100svh - var(--carrousel-haut, calc(var(--bandeau-hauteur) + var(--espace-grand) / 2)) - var(--espace-grand) / 2, var(--unite));
   }
 
   #galerie {
@@ -58,9 +56,11 @@
       max-width: 80vw;
       max-height: none;
       object-fit: contain;
+      object-position: bottom;
 
       &[style*="--proportion"] {
         width: auto;
+        height: 100%;
       }
     }
 
@@ -75,15 +75,15 @@
 
   #saucisses-galerie:not([hidden]) {
     display: flex;
+    isolation: isolate;
     flex: none;
     justify-content: center;
-    isolation: isolate;
   }
 
   .saucisse {
     flex: none;
     width: var(--espace-moyen);
-    height: var(--espace-moyen);
+    height: var(--header-hauteur);
     border-radius: var(--arrondi);
   }
 }

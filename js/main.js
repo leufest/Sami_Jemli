@@ -30,7 +30,6 @@ addEventListener("pageshow", evenement => {
 });
 if (avecCartes) addEventListener("resize", ajusterImagesBientot);
 if (listeProjets) new ResizeObserver(placerSautTags).observe(document.getElementById("liste-tags"));
-if (estProjet) suivreEcartAncre(document.getElementById("partie-tags"), document.getElementById("autre-projet"), document.getElementById("projet"));
 
 try {
   [projets, miniatures] = await Promise.all([
@@ -244,7 +243,8 @@ function boutonDuHeader(lien) {
 function transitionHeader(actuel, cible, adresse) {
   const largeur = element => element.getBoundingClientRect().width;
   const nav = header.querySelector("nav");
-  let placeLibre = nav.clientWidth - [...nav.children].reduce((total, element) => total + largeur(element), 0);
+  const ecarts = parseFloat(getComputedStyle(nav).columnGap) * (nav.children.length - 1) || 0;
+  let placeLibre = nav.clientWidth - ecarts - [...nav.children].reduce((total, element) => total + largeur(element), 0);
   const largeurs = new Map();
 
   if (actuel) {
@@ -344,18 +344,16 @@ function creerBarrePage() {
     return Math.max(0, Math.min(1, libre > 0 ? haut / libre : 0)) * course();
   };
 
-  let rapport, position, contenuDessous;
+  let rapport, position;
   const mettreAJour = uneFoisParImage(() => {
     const hauteur = page.scrollHeight;
     const haut = page.scrollTop;
     const defilable = course();
     const nouveauRapport = page.clientHeight / hauteur;
     const nouvellePosition = defilable > 0 ? haut / defilable : 0;
-    const nouveauContenuDessous = haut < hauteur - innerHeight - 1;
     if (barre.hidden !== defilable <= 0) barre.hidden = defilable <= 0;
     if (nouveauRapport !== rapport) barre.style.setProperty("--rapport", rapport = nouveauRapport);
     if (nouvellePosition !== position) barre.style.setProperty("--position", position = nouvellePosition);
-    if (nouveauContenuDessous !== contenuDessous) racine.classList.toggle("contenu-dessous", contenuDessous = nouveauContenuDessous);
   });
 
   barre.addEventListener("pointerdown", evenement => {
@@ -500,13 +498,6 @@ function filtrer(tag) {
   accorderTitres();
 }
 
-
-function suivreEcartAncre(ancre, derniere, contenu) {
-  new ResizeObserver(() => {
-    const ecart = derniere.getBoundingClientRect().top - ancre.getBoundingClientRect().top;
-    racine.style.setProperty("--ecart-ancre", `${ecart}px`);
-  }).observe(contenu);
-}
 
 function afficherProjet() {
   const id = new URLSearchParams(location.search).get("id");

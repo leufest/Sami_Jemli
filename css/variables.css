@@ -48,7 +48,7 @@
 
 
 :root {
-  --picto-fleche: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath vector-effect='non-scaling-stroke' d='M2 8h12M9 3l5 5-5 5'/%3E%3C/svg%3E");
+  --picto-fleche: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath vector-effect='non-scaling-stroke' d='M2 8h12M9 3l5 5-5 5'/%3E%3C/svg%3E");
   --couleur-1: #bfc6c7;
   --couleur-2: rgb(255, 255, 255);
   --couleur-3: rgb(108, 108, 10);
@@ -77,18 +77,14 @@
   --barre-largeur: var(--espace-petit);
   --marge-gauche: calc(var(--espace-moyen) + var(--espace-petit));
   --marge-droite: calc(var(--barre-largeur) + var(--espace-moyen) + var(--espace-petit));
-  --header-haut: var(--espace-moyen);
   --header-hauteur: round(up, calc(var(--texte-taille-petite) * 0.98 + var(--espace-mini) * 2), var(--unite));
-  --contenu-debut: calc(var(--header-haut) + var(--header-hauteur) + var(--espace-grand));
-  --defilement-bas: calc(var(--espace-grand) / 2 + 1px + (var(--espace-moyen) - var(--header-hauteur)) / 2);
-  --contenu-fin: calc(var(--defilement-bas) + var(--header-hauteur) + var(--espace-moyen));
-  --filet-ecart: calc(var(--espace-grand) / 2 + 1px);
+  --bandeau-hauteur: calc(var(--header-hauteur) + var(--espace-moyen) * 2);
 
-  --plan-degrade: 2;
-  --plan-defilement: 3;
-  --plan-barre: 4;
-  --plan-titres: 5;
-  --plan-header: 6;
+  --plan-barre: 2;
+  --plan-titres: 3;
+  --plan-boutons: 3;
+  --plan-defilement: 7;
+  --plan-header: 12;
 
   --colonnes: 5;
   --gouttiere: var(--espace-petit);
@@ -97,7 +93,11 @@
 
   --ombre: 0 0 calc(var(--unite) * 0.5) var(--couleur-1);
   --ombre-image: drop-shadow(0 0 calc(var(--unite) * 0.25) var(--couleur-5));
-  --ombre-survol: 0 0 var(--unite) calc(2px + var(--unite)) var(--couleur-4);
+  --ombre-halo:
+    0 0 calc(var(--espace-petit) / 4) calc(2px + var(--espace-petit) * 0.125) var(--couleur-4),
+    0 0 calc(var(--espace-petit) / 4) calc(2px + var(--espace-petit) * 0.375) color-mix(in srgb, var(--couleur-4) 50%, transparent),
+    0 0 calc(var(--espace-petit) / 4) calc(2px + var(--espace-petit) * 0.625) color-mix(in srgb, var(--couleur-4) 33.3%, transparent),
+    0 0 calc(var(--espace-petit) / 4) calc(2px + var(--espace-petit) * 0.875) color-mix(in srgb, var(--couleur-4) 25%, transparent);
 }
 
 @media (700px < width <= 1080px) {
@@ -122,6 +122,5 @@
   :root {
     --colonnes: 1;
     --titre-largeur: 0px;
-    --filet-ecart: calc(var(--espace-petit) + 2px);
   }
 }

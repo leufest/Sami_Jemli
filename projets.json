@@ -134,7 +134,7 @@
     "tags": ["édition", "illustration"],
     "details": ["édition", "leporello", "impression"],
     "description": "Livre-jeu dans lequel vous affrontez le narrateur. Face à des dilemmes, la bonne réponse évidente ne sera pas forcément la bonne. Le narrateur se languira de vos erreurs.",
-    "images": ["01.webp", "02.webp", "03.webp", "04.webp", "05.webp", "06.webp", "07.webp", "08.webp"],
+    "images": ["01.webp", "02.webp", "03.webp", "05.webp", "04.webp", "06.webp", "07.webp", "08.webp"],
     "en": {
       "titre": "HÉROS",
       "annee": "2020",

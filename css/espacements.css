@@ -46,16 +46,21 @@
 
 
 header {
-  padding: 0 calc(var(--barre-largeur) + var(--espace-moyen)) 0 var(--espace-moyen);
+  padding: var(--espace-moyen);
 
   & .langues {
-    top: calc(100% + var(--espace-petit));
-    right: calc(var(--barre-largeur) + var(--espace-moyen));
+    margin-left: var(--espace-petit);
   }
 
   & [data-langue] {
     height: var(--header-hauteur);
     padding-inline: var(--espace-petit);
+  }
+
+  & nav {
+    @media (width > 1080px) {
+      gap: var(--espace-petit);
+    }
   }
 
   & .nav-projets {
@@ -67,25 +72,35 @@ header {
       margin-block: -0.5em;
       padding: 0.5em var(--retrait);
     }
-
-    & > :not(.actuel, .arrivant) span {
-      padding-inline: 0;
-    }
   }
 }
 
 
 main {
-  gap: var(--espace-grand);
-  padding: var(--contenu-debut) var(--marge-droite) var(--contenu-fin) var(--marge-gauche);
+  padding-top: var(--bandeau-hauteur);
 }
 
 section,
 .partie {
-  scroll-margin-top: var(--contenu-debut);
+  scroll-margin-top: var(--bandeau-hauteur);
 }
 
-section {
+.partie,
+section:has(> h2),
+#titre-projet {
+  padding: calc(var(--espace-grand) / 2) var(--marge-droite) calc(var(--espace-grand) / 2) var(--marge-gauche);
+}
+
+main > section:last-child:has(> h2),
+main > section:last-child > .partie:last-child {
+  padding-bottom: var(--bandeau-hauteur);
+}
+
+.partie {
+  column-gap: var(--gouttiere);
+}
+
+section:has(> h2) {
   gap: var(--espace-grand) var(--gouttiere);
 }
 
@@ -100,12 +115,8 @@ section {
   gap: var(--espace-moyen);
 }
 
-#autre-projet {
-  min-height: calc(100lvh - var(--contenu-debut) - var(--ecart-ancre, 0px) - var(--contenu-fin));
-}
-
 #projets {
-  min-height: calc(100vh - var(--filet-ecart) - var(--contenu-fin));
+  min-height: round(up, 100vh, var(--unite));
 }
 
 #informations .texte {
