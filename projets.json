@@ -22,7 +22,7 @@
     "annee": "2026",
     "tags": ["identité", "web"],
     "details": ["design graphique", "identité visuelle", "intégration web", "Figma", "HTML", "CSS", "JavaScript", "CMS Kirby", "web"],
-    "description": "Conception et développement du site web de la CGT Spectacle. Les publics ciblés sont les membres et nouveaux adhérents du syndicat. La mise en forme reprend des éléments historiques de la charte graphique de la CGT.",
+    "description": "Assistance sur la conception et développement du site web de la CGT Spectacle. Les publics ciblés sont les membres et nouveaux adhérents du syndicat.",
     "clients": [{ "nom": "CGT : Confédération Générale du Travail" }],
     "collaborations": [{ "nom": "Quentin Astié", "lien": "https://quentinastie.space/" }],
     "lien": "https://cgtspectacle.com/",
@@ -31,7 +31,7 @@
       "titre": "Website for CGT Spectacle",
       "annee": "2026",
       "details": ["graphic design", "visual identity", "web integration", "Figma", "HTML", "CSS", "JavaScript", "Kirby CMS", "web"],
-      "description": "Design and development of the CGT Spectacle website. It is aimed at the union's members and new members. The layout draws on historical elements of the CGT's graphic identity."
+      "description": "Assisting with the design and development of the CGT Spectacle website. It is aimed at the union's members and new members."
     }
   },
   {
@@ -46,7 +46,7 @@
     "en": {
       "titre": "Ateliers Geeks",
       "annee": "2024",
-      "details": ["drawing", "storytelling", "teaching", "digital and visual arts"],
+      "details": ["drawing", "storytelling", "teaching", "digital and visual arts", "non-profit sector"],
       "description": "Leading and designing several weekly teaching workshops since 2024. Ateliers Geeks is an association that runs creative classes about digital culture for young people aged 6 to 18."
     }
   },
