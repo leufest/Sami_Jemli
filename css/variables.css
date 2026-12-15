@@ -48,6 +48,7 @@
 
 
 :root {
+  --picto-fleche: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath vector-effect='non-scaling-stroke' d='M2 8h12M9 3l5 5-5 5'/%3E%3C/svg%3E");
   --couleur-1: #bfc6c7;
   --couleur-2: rgb(255, 255, 255);
   --couleur-3: rgb(108, 108, 10);
