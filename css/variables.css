@@ -54,9 +54,6 @@
 }
 
 :root {
-  --picto-fleche: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath vector-effect='non-scaling-stroke' d='M2 8h12M9 3l5 5-5 5'/%3E%3C/svg%3E");
-  --picto-fleche-bas: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath vector-effect='non-scaling-stroke' d='M8 2v12M3 9l5 5 5-5'/%3E%3C/svg%3E");
-
   --couleur-1: rgb(255, 255, 255);
   --couleur-5: rgb(0, 0, 0);
 
@@ -76,9 +73,6 @@
 
   --interligne-petit: calc(var(--unite) * 4);
   --texte-taille-petite: calc(var(--interligne-petit) * 0.75);
-
-  --interligne: calc(var(--unite) * 5);
-  --texte-taille: calc(var(--interligne) * 0.8);
 
   --interligne-grand: calc(var(--unite) * 6);
   --texte-taille-grande: calc(var(--interligne-grand) * 0.9);
@@ -103,7 +97,6 @@
   --colonne-largeur: calc((100vw - var(--marge-gauche) - var(--marge-droite) - var(--gouttiere) * (var(--colonnes) - 1)) / var(--colonnes));
   --titre-largeur: calc(var(--colonne-largeur) + var(--gouttiere));
 
-  --ombre: 0 0 calc(var(--unite) * 0.5) var(--couleur-3);
   --ombre-image: drop-shadow(0 0 calc(var(--unite) * 0.25) var(--couleur-5));
   --ombre-halo:
     0 0 calc(var(--espace-petit) / 4) calc(var(--trait) + var(--espace-mini) * 0.25) var(--couleur-4),

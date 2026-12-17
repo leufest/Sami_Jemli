@@ -42,8 +42,6 @@ ul {
 }
 
 h2 {
-  font-size: var(--texte-taille-petite);
-  line-height: var(--interligne-petit);
   font-style: italic;
 }
 
@@ -54,7 +52,6 @@ a {
 
 a:not(.bouton, .carte-projet) {
   text-decoration: underline var(--trait);
-  text-underline-position: auto;
   text-underline-offset: calc(var(--espace-mini) / 2);
 }
 
@@ -88,7 +85,6 @@ video {
 .bouton {
   display: block;
   border-radius: var(--arrondi);
-  font-size: var(--texte-taille-petite);
   line-height: calc(var(--header-hauteur) - var(--espace-mini) * 2);
   white-space: nowrap;
 }
@@ -181,8 +177,6 @@ video {
   outline: var(--trait) solid var(--couleur-4);
   background: var(--couleur-1);
   color: var(--couleur-4);
-  font-size: var(--texte-taille-petite);
-  line-height: var(--interligne-petit);
   overflow-wrap: anywhere;
   z-index: calc(var(--plan-boutons) + 4);
 
@@ -258,7 +252,6 @@ header {
   right: var(--barre-largeur);
   z-index: var(--plan-header);
   display: flex;
-  font-size: var(--texte-taille-petite);
 
   & nav,
   & .nav-projets {
@@ -370,10 +363,6 @@ main {
   display: flex;
   flex-direction: column;
   background: var(--couleur-3);
-
-  & img {
-    filter: drop-shadow(var(--ombre));
-  }
 }
 
 section:has(> .partie) {

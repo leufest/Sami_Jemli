@@ -15,13 +15,10 @@
   container-type: inline-size;
 
   & :is(img, video) {
-    width: auto;
-    height: auto;
     max-height: 70vh;
     filter: var(--ombre-image);
 
     &[style*="--proportion"] {
-      width: auto;
       height: round(down, min(100cqi / var(--proportion), 70vh), var(--unite));
     }
   }
@@ -59,7 +56,6 @@
       object-position: bottom;
 
       &[style*="--proportion"] {
-        width: auto;
         height: 100%;
       }
     }

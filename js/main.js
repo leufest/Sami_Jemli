@@ -26,7 +26,6 @@ const defilementsEnCours = new WeakMap();
 const ajusterImagesBientot = uneFoisParImage(ajusterImages);
 
 dessinerPictos();
-addEventListener("resize", uneFoisParImage(dessinerPictos));
 initialiserLangue();
 creerBarrePage();
 initialiserBoutonsDefilement();
@@ -36,7 +35,10 @@ addEventListener("pageshow", evenement => {
   if (evenement.persisted) redessinerNavProjets?.();
 });
 if (avecCartes) addEventListener("resize", ajusterImagesBientot);
-addEventListener("resize", uneFoisParImage(mesurerTitresProjets));
+addEventListener("resize", uneFoisParImage(() => {
+  dessinerPictos();
+  mesurerTitresProjets();
+}));
 if (listeProjets) new ResizeObserver(placerSautTags).observe(document.getElementById("liste-tags"));
 
 try {
