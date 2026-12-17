@@ -98,10 +98,10 @@
   --ombre: 0 0 calc(var(--unite) * 0.5) var(--couleur-3);
   --ombre-image: drop-shadow(0 0 calc(var(--unite) * 0.25) var(--couleur-5));
   --ombre-halo:
-    0 0 calc(var(--espace-petit) / 4) calc(2px + var(--espace-petit) * 0.125) var(--couleur-4),
-    0 0 calc(var(--espace-petit) / 4) calc(2px + var(--espace-petit) * 0.375) color-mix(in srgb, var(--couleur-4) 50%, transparent),
-    0 0 calc(var(--espace-petit) / 4) calc(2px + var(--espace-petit) * 0.625) color-mix(in srgb, var(--couleur-4) 33.3%, transparent),
-    0 0 calc(var(--espace-petit) / 4) calc(2px + var(--espace-petit) * 0.875) color-mix(in srgb, var(--couleur-4) 25%, transparent);
+    0 0 calc(var(--espace-petit) / 4) calc(2px + var(--espace-mini) * 0.25) var(--couleur-4),
+    0 0 calc(var(--espace-petit) / 4) calc(2px + var(--espace-mini) * 0.5) color-mix(in srgb, var(--couleur-4) 50%, transparent),
+    0 0 calc(var(--espace-petit) / 4) calc(2px + var(--espace-mini) * 0.75) color-mix(in srgb, var(--couleur-4) 33.3%, transparent),
+    0 0 calc(var(--espace-petit) / 4) calc(2px + var(--espace-mini)) color-mix(in srgb, var(--couleur-4) 25%, transparent);
 }
 
 @media (700px < width <= 1080px) {

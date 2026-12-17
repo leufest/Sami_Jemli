@@ -292,6 +292,11 @@ header {
     & > * {
       flex: none;
       width: var(--espace-moyen);
+      transition: width 0.5s ease-in-out, box-shadow 0.5s ease-in-out;
+    }
+
+    & > :hover:not(.actuel, .arrivant) {
+      width: calc(var(--largeur-titre) + var(--espace-petit) * 2);
     }
 
     & > .actuel {
@@ -302,11 +307,11 @@ header {
     }
 
     & span {
-      --retrait: min(var(--espace-moyen), 50%);
+      --retrait: var(--espace-petit);
       display: block;
       overflow: hidden;
       text-align: center;
-      mask-image: linear-gradient(to right, #000 calc(100% - var(--retrait)), transparent calc(100% + var(--retrait) - var(--espace-moyen)));
+      mask-image: linear-gradient(to right, #000 calc(100% - var(--retrait)), transparent calc(100% - var(--retrait) + min(var(--espace-mini), 100% - var(--espace-moyen))));
     }
   }
 
@@ -347,6 +352,10 @@ header {
     flex: none;
     min-width: 0;
     transition: width 0.5s ease-in-out, background-color 0.5s ease-in-out, outline-color 0.5s ease-in-out, color 0.5s ease-in-out, box-shadow 0.5s ease-in-out;
+
+    &::before {
+      transition: background-color 0.5s ease-in-out;
+    }
   }
 
   @media (width <= 1080px) {
