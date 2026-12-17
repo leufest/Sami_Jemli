@@ -29,6 +29,7 @@ addEventListener("pageshow", evenement => {
   if (evenement.persisted) redessinerNavProjets?.();
 });
 if (avecCartes) addEventListener("resize", ajusterImagesBientot);
+addEventListener("resize", uneFoisParImage(mesurerTitresProjets));
 if (listeProjets) new ResizeObserver(placerSautTags).observe(document.getElementById("liste-tags"));
 
 try {
@@ -208,8 +209,17 @@ function afficherNavProjets(index) {
     if (actuel && i < index) actuel.before(bouton);
     else nav.append(bouton);
   });
+  mesurerTitresProjets();
 
   redessinerNavProjets = () => afficherNavProjets(index);
+}
+
+function mesurerTitresProjets() {
+  const plage = document.createRange();
+  for (const titre of header.querySelectorAll(".nav-projets > .bouton > span")) {
+    plage.selectNodeContents(titre);
+    titre.parentElement.style.setProperty("--largeur-titre", `${Math.ceil(plage.getBoundingClientRect().width)}px`);
+  }
 }
 
 function animerLienDuHeader(evenement) {
