@@ -537,7 +537,7 @@ function afficherProjet() {
   const description = texte(projet, "description");
 
   const adresse = new URL(lienProjet(projet), ADRESSE_SITE).href;
-  document.title = `${titre} — Sami Jemli, graphiste`;
+  document.title = `Sami Jemli - ${titre}`;
   definirMeta('link[rel="canonical"]', "href", adresse);
   definirMeta('meta[property="og:url"]', "content", adresse);
   definirMeta('meta[property="og:title"]', "content", document.title);
