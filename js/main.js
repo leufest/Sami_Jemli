@@ -1,3 +1,4 @@
+const ADRESSE_SITE = "https://leufest.github.io/Sami_Jemli/";
 const PAGE_PROJET = "projet.html";
 const PICTOS = {
   "--picto-fleche": "M2 8h12M9 3l5 5-5 5",
@@ -535,8 +536,11 @@ function afficherProjet() {
   const titre = texte(projet, "titre");
   const description = texte(projet, "description");
 
-  document.title = `${titre} — Sami Jemli`;
-  document.querySelector('meta[name="description"]').content = description;
+  const adresse = new URL(lienProjet(projet), ADRESSE_SITE).href;
+  document.title = `${titre} — Sami Jemli, graphiste`;
+  definirMeta('link[rel="canonical"]', "href", adresse);
+  definirMeta('meta[property="og:url"]', "content", adresse);
+  definirMeta('meta[property="og:title"]', "content", document.title);
   document.getElementById("titre-projet").textContent = titre;
   document.getElementById("description").textContent = description;
 
@@ -573,6 +577,11 @@ function afficherProjet() {
   afficherNavProjets(index);
   remplirCarte(document.querySelector("#autre-projet .carte-projet"), projets[(index + 1) % projets.length]);
   ajusterImages();
+}
+
+function definirMeta(selecteur, attribut, valeur) {
+  const element = document.querySelector(selecteur);
+  if (element) element[attribut] = valeur;
 }
 
 function creerMediaGalerie(projet, fichier, numero) {
