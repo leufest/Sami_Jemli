@@ -47,9 +47,16 @@
 }
 
 
+@property --trait {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 2px;
+}
+
 :root {
-  --picto-fleche: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath vector-effect='non-scaling-stroke' d='M2 8h12M9 3l5 5-5 5'/%3E%3C/svg%3E");
-  
+  --picto-fleche: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath vector-effect='non-scaling-stroke' d='M2 8h12M9 3l5 5-5 5'/%3E%3C/svg%3E");
+  --picto-fleche-bas: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath vector-effect='non-scaling-stroke' d='M8 2v12M3 9l5 5 5-5'/%3E%3C/svg%3E");
+
   --couleur-1: rgb(255, 255, 255);
   --couleur-5: rgb(0, 0, 0);
 
@@ -77,6 +84,7 @@
   --texte-taille-grande: calc(var(--interligne-grand) * 0.9);
 
   --arrondi: calc(var(--unite) * 2);
+  --trait: max(2px, round(down, var(--unite) / 4, 1px));
 
   --barre-largeur: var(--espace-petit);
   --marge-gauche: calc(var(--espace-moyen) + var(--espace-petit));
@@ -98,10 +106,10 @@
   --ombre: 0 0 calc(var(--unite) * 0.5) var(--couleur-3);
   --ombre-image: drop-shadow(0 0 calc(var(--unite) * 0.25) var(--couleur-5));
   --ombre-halo:
-    0 0 calc(var(--espace-petit) / 4) calc(2px + var(--espace-mini) * 0.25) var(--couleur-4),
-    0 0 calc(var(--espace-petit) / 4) calc(2px + var(--espace-mini) * 0.5) color-mix(in srgb, var(--couleur-4) 50%, transparent),
-    0 0 calc(var(--espace-petit) / 4) calc(2px + var(--espace-mini) * 0.75) color-mix(in srgb, var(--couleur-4) 33.3%, transparent),
-    0 0 calc(var(--espace-petit) / 4) calc(2px + var(--espace-mini)) color-mix(in srgb, var(--couleur-4) 25%, transparent);
+    0 0 calc(var(--espace-petit) / 4) calc(var(--trait) + var(--espace-mini) * 0.25) var(--couleur-4),
+    0 0 calc(var(--espace-petit) / 4) calc(var(--trait) + var(--espace-mini) * 0.5) color-mix(in srgb, var(--couleur-4) 50%, transparent),
+    0 0 calc(var(--espace-petit) / 4) calc(var(--trait) + var(--espace-mini) * 0.75) color-mix(in srgb, var(--couleur-4) 33.3%, transparent),
+    0 0 calc(var(--espace-petit) / 4) calc(var(--trait) + var(--espace-mini)) color-mix(in srgb, var(--couleur-4) 25%, transparent);
 }
 
 @media (700px < width <= 1080px) {

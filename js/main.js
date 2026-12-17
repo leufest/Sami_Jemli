@@ -1,4 +1,8 @@
 const PAGE_PROJET = "projet.html";
+const PICTOS = {
+  "--picto-fleche": "M2 8h12M9 3l5 5-5 5",
+  "--picto-fleche-bas": "M8 2v12M3 9l5 5 5-5",
+};
 const TAGS_EN = { "identité": "identity", "édition": "publishing", "didactique": "teaching" };
 
 const racine = document.documentElement;
@@ -17,9 +21,12 @@ let projets = [];
 let miniatures = {};
 let tagActif = new URLSearchParams(location.search).get("tag");
 let redessinerNavProjets = null;
+let traitDesPictos = null;
 const defilementsEnCours = new WeakMap();
 const ajusterImagesBientot = uneFoisParImage(ajusterImages);
 
+dessinerPictos();
+addEventListener("resize", uneFoisParImage(dessinerPictos));
 initialiserLangue();
 creerBarrePage();
 initialiserBoutonsDefilement();
@@ -139,6 +146,16 @@ function defilerVers(element, propriete, arrivee, instantane = false) {
   defilementsEnCours.set(element, requestAnimationFrame(avancer));
 }
 
+
+function dessinerPictos() {
+  const trait = parseFloat(getComputedStyle(racine).getPropertyValue("--trait"));
+  if (trait === traitDesPictos) return;
+  traitDesPictos = trait;
+  for (const [variable, trace] of Object.entries(PICTOS)) {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="#000" stroke-width="${trait}" stroke-linecap="round" stroke-linejoin="round"><path vector-effect="non-scaling-stroke" d="${trace}"/></svg>`;
+    racine.style.setProperty(variable, `url("data:image/svg+xml,${encodeURIComponent(svg)}")`);
+  }
+}
 
 function initialiserLangue() {
   for (const element of document.querySelectorAll("[data-en]")) element.dataset.fr = element.textContent;

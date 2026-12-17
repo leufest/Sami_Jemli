@@ -53,7 +53,7 @@ a {
 }
 
 a:not(.bouton, .carte-projet) {
-  text-decoration: underline 2px;
+  text-decoration: underline var(--trait);
   text-underline-position: auto;
   text-underline-offset: calc(var(--espace-mini) / 2);
 }
@@ -100,8 +100,8 @@ video {
   z-index: calc(var(--plan-base) + 4);
   background: var(--fond-bouton);
   color: var(--couleur-4);
-  outline: 2px solid var(--fond-bouton);
-  outline-offset: -1px;
+  outline: var(--trait) solid var(--fond-bouton);
+  outline-offset: calc(var(--trait) / -2);
 
   &:is(header *, .liste-tags > *, .saucisse) {
     --plan-base: -4;
@@ -114,14 +114,14 @@ video {
       inset: 0;
       z-index: calc(var(--plan-base) + 2);
       border-radius: inherit;
-      outline: 2px solid var(--couleur-4);
+      outline: var(--trait) solid var(--couleur-4);
       pointer-events: none;
     }
   }
 
   &.bouton-defilement {
     --plan-base: var(--plan-defilement);
-    outline: 2px solid var(--couleur-4);
+    outline: var(--trait) solid var(--couleur-4);
     outline-offset: 0;
   }
 
@@ -136,9 +136,9 @@ video {
     }
 
     &::before {
-      inset: -1px;
-      border-radius: calc(var(--arrondi) + 1px);
-      outline-offset: -1px;
+      inset: calc(var(--trait) / -2);
+      border-radius: calc(var(--arrondi) + var(--trait) / 2);
+      outline-offset: calc(var(--trait) / -2);
       background: var(--couleur-4);
     }
   }
@@ -178,7 +178,7 @@ video {
   flex-direction: column;
   min-width: 0;
   border-radius: var(--arrondi);
-  outline: 2px solid var(--couleur-4);
+  outline: var(--trait) solid var(--couleur-4);
   background: var(--couleur-1);
   color: var(--couleur-4);
   font-size: var(--texte-taille-petite);
@@ -331,7 +331,7 @@ header {
 
   & [data-langue] {
     grid-area: 1 / 1;
-    outline: 2px solid var(--couleur-4);
+    outline: var(--trait) solid var(--couleur-4);
     background: var(--couleur-1);
     color: var(--couleur-4);
     line-height: calc(var(--header-hauteur) - var(--espace-mini) * 2);
@@ -474,7 +474,7 @@ main:has(> #projet > .partie:nth-last-child(1 of .partie:not([hidden])):nth-chil
   width: 1em;
   height: 1em;
   background: currentColor;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath vector-effect='non-scaling-stroke' d='M8 2v12M3 9l5 5 5-5'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: var(--picto-fleche-bas) center / contain no-repeat;
 }
 
 @media (width <= 1080px) {
