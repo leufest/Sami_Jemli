@@ -91,11 +91,6 @@ section:has(> h2),
   padding: calc(var(--espace-grand) / 2) var(--marge-droite) calc(var(--espace-grand) / 2) var(--marge-gauche);
 }
 
-main > section:last-child:has(> h2),
-main > section:last-child > .partie:last-child {
-  padding-bottom: var(--bandeau-hauteur);
-}
-
 .partie {
   column-gap: var(--gouttiere);
 }

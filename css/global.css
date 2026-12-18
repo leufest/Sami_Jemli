@@ -371,7 +371,16 @@ header {
 main {
   display: flex;
   flex-direction: column;
-  background: var(--couleur-3);
+  background-color: var(--couleur-3);
+  background-image: linear-gradient(var(--couleur-2), var(--couleur-2));
+  background-size: 100% var(--bandeau-hauteur);
+  background-repeat: no-repeat;
+
+  &::after {
+    content: "";
+    height: var(--bandeau-hauteur);
+    background: var(--couleur-2);
+  }
 }
 
 section:has(> .partie) {
