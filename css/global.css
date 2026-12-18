@@ -304,7 +304,7 @@ header {
     & > .actuel {
       flex: 1;
       width: auto;
-      min-width: calc(var(--espace-grand) + var(--espace-moyen));
+      min-width: var(--espace-moyen);
       contain: inline-size;
     }
 
