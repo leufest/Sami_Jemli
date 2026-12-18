@@ -462,9 +462,18 @@ main:has(> #projet > .partie:nth-last-child(1 of .partie:not([hidden])):nth-chil
   }
 }
 
-#remonter .fleche-defilement {
-  rotate: 0.5turn;
-  transition: none;
+#remonter {
+  transition: opacity 0.5s ease-in-out, visibility 0.5s allow-discrete;
+
+  &:not(.remonter) {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  & .fleche-defilement {
+    rotate: 0.5turn;
+    transition: none;
+  }
 }
 
 .fleche-defilement {

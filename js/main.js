@@ -341,7 +341,6 @@ function initialiserBoutonsDefilement() {
     for (const bouton of boutons) {
       bouton.classList.toggle("remonter", remonter);
       bouton.style.setProperty("--demi-tours", demiTours);
-      if (bouton.id === "remonter") bouton.hidden = !remonter;
       if (remonter) bouton.setAttribute("aria-label", langue === "en" ? "Back to top" : "Revenir en haut");
       else bouton.removeAttribute("aria-label");
     }
