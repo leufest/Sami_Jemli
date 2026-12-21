@@ -8,7 +8,7 @@
     "description": "Conception et réalisation du programme des activités 2026 du Conservatoire d'espaces naturels d'Alsace. Les publics ciblés sont les membres et les nouveaux adhérents de l'association. La mise en forme utilise des pictogrammes reprenant des éléments naturels.",
     "clients": [{ "nom": "Conservatoire d'espaces naturels Alsace" }],
     "collaborations": [{ "nom": "Iona Sagnelonge" }],
-    "images": ["01.webp", "02.webp", "03.webp", "04.webp", "05.webp"],
+    "images": ["01.webp", "02.webp", "03.webp", "04.webp", "05.webp", "06.webp"],
     "en": {
       "titre": "Calendar for the Conservatoire d'espaces naturels d'Alsace",
       "annee": "2025",
@@ -57,7 +57,7 @@
     "tags": ["identité", "édition"],
     "details": ["édition", "identité", "impression laser", "pochoir"],
     "description": "Mise en page des règles officielles d'Ultimate de 2017 (frisbee). L'édition reprend la proportion et les codes visuels d'un terrain d'Ultimate. La mise en forme du texte conserve une clarté et une sobriété nécessaires pour une lecture du règlement.",
-    "images": ["01.webp", "02.webp", "03.webp", "04.webp", "05.webp"],
+    "images": ["01.webp", "02.webp", "03.webp", "04.webp", "05.webp", "06.webp"],
     "en": {
       "titre": "Ultimate",
       "annee": "2021",
@@ -149,7 +149,7 @@
     "tags": ["édition", "illustration"],
     "details": ["édition", "reliure", "illustration", "risographie", "Photoshop", "InDesign"],
     "description": "Édition réalisée dans le cadre de mon échange étudiant à PaTI (Paju Typography Institute) en Corée du Sud. Expérimentation d'un principe de reliure pour superposer les pages.",
-    "images": ["01.webp", "02.webp", "03.webp", "04.webp", "05.webp"],
+    "images": ["01.webp", "02.webp", "03.webp", "04.webp", "05.webp", "06.webp"],
     "en": {
       "titre": "Les choses en rond",
       "annee": "2023",
