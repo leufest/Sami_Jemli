@@ -12,6 +12,7 @@ const header = document.querySelector("header");
 const listeProjets = document.getElementById("liste-projets");
 const estProjet = Boolean(document.getElementById("projet"));
 const avecCartes = Boolean(listeProjets) || estProjet;
+const avecTextes = Boolean(document.querySelector("[data-texte]"));
 
 const ecranCarrousel = matchMedia("(width > 1080px) and (not (max-aspect-ratio: 1/1))");
 const ecranEmpile = matchMedia("(width <= 1080px)");
@@ -20,9 +21,9 @@ const sansAnimation = matchMedia("(prefers-reduced-motion: reduce)");
 let langue = lireReglage("langue") === "en" ? "en" : "fr";
 let projets = [];
 let miniatures = {};
+let textes = {};
 let tagActif = new URLSearchParams(location.search).get("tag");
 let redessinerNavProjets = null;
-let traitDesPictos = null;
 const defilementsEnCours = new WeakMap();
 const ajusterImagesBientot = uneFoisParImage(ajusterImages);
 
@@ -36,26 +37,23 @@ addEventListener("pageshow", evenement => {
   if (evenement.persisted) redessinerNavProjets?.();
 });
 if (avecCartes) addEventListener("resize", ajusterImagesBientot);
-addEventListener("resize", uneFoisParImage(() => {
-  dessinerPictos();
-  mesurerTitresProjets();
-}));
+addEventListener("resize", uneFoisParImage(mesurerTitresProjets));
 if (listeProjets) {
   new ResizeObserver(placerTags).observe(listeProjets);
   initialiserFiltres();
 }
 
 try {
-  [projets, miniatures] = await Promise.all([
-    fetch("projets.json").then(reponse => reponse.json()),
-    avecCartes ? fetch("figures/miniatures.json").then(reponse => reponse.json()).catch(() => ({})) : {},
+  [projets, miniatures, textes] = await Promise.all([
+    fetch("textes/projets.json").then(reponse => reponse.json()),
+    avecCartes ? fetch("textes/miniatures.json").then(reponse => reponse.json()).catch(() => ({})) : {},
+    avecTextes ? fetch("textes/textes.json").then(reponse => reponse.json()).catch(() => ({})) : {},
     Promise.all([document.fonts.load("1em Literata"), document.fonts.load("italic 1em Literata")]).catch(() => {}),
   ]);
   for (const projet of projets) {
     if (projet.en?.annee) TAGS_EN[projet.annee] = projet.en.annee;
   }
   afficherPage();
-  // arrivée depuis un tag d'une page projet : si les tags sont rangés dans « filtres », les afficher
   if (listeProjets && tagActif !== null && !document.getElementById("filtres").hidden) ouvrirFiltres(true);
   if (location.hash) {
     let cible = document.getElementById(decodeURIComponent(location.hash.slice(1)));
@@ -75,6 +73,7 @@ function afficherPage() {
   }
   if (estProjet) afficherProjet();
   else afficherNavProjets(-1);
+  afficherTextes();
   accorderTitres();
 }
 
@@ -106,10 +105,46 @@ function tagsDuProjet(projet) {
   return [...projet.tags, projet.annee];
 }
 
-function lienExterne(adresse, nom) {
+function traduire(contenu) {
+  return contenu[langue] ?? contenu.fr;
+}
+
+function creerLien(adresse, nom) {
   const lien = document.createElement("a");
-  Object.assign(lien, { href: adresse, target: "_blank", rel: "noopener", textContent: nom });
+  Object.assign(lien, { href: adresse, textContent: nom });
+  if (/^https?:/.test(adresse)) Object.assign(lien, { target: "_blank", rel: "noopener" });
   return lien;
+}
+
+function creerLigne(ligne) {
+  const element = document.createElement("li");
+  const morceaux = [ligne].flat().filter(morceau => morceau.nom || traduire(morceau));
+  morceaux.forEach((morceau, i) => {
+    if (i) element.append(morceaux[i - 1].nom && morceau.nom ? " + " : " ");
+    if (!morceau.nom) element.append(traduire(morceau));
+    else element.append(morceau.lien ? creerLien(morceau.lien, morceau.nom) : morceau.nom);
+  });
+  return element;
+}
+
+function personnesDesProjets(champ) {
+  const parNom = new Map();
+  for (const personne of projets.flatMap(projet => texte(projet, champ) ?? []).flat()) {
+    if (!parNom.get(personne.nom)?.lien) parNom.set(personne.nom, personne);
+  }
+  return [...parNom.values()].sort((a, b) => a.nom.localeCompare(b.nom, langue));
+}
+
+function afficherTextes() {
+  for (const element of document.querySelectorAll("[data-texte]")) {
+    const contenu = textes[element.dataset.texte];
+    if (!contenu) continue;
+    if (element.matches("ul")) element.replaceChildren(...contenu.map(creerLigne));
+    else element.textContent = traduire(contenu);
+  }
+  for (const liste of document.querySelectorAll("[data-projets]")) {
+    liste.replaceChildren(...personnesDesProjets(liste.dataset.projets).map(creerLigne));
+  }
 }
 
 function estVideo(fichier) {
@@ -161,8 +196,6 @@ function defilerVers(element, propriete, arrivee, instantane = false) {
 
 function dessinerPictos() {
   const trait = parseFloat(getComputedStyle(racine).getPropertyValue("--trait"));
-  if (trait === traitDesPictos) return;
-  traitDesPictos = trait;
   for (const [variable, trace] of Object.entries(PICTOS)) {
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="#000" stroke-width="${trait}" stroke-linecap="round" stroke-linejoin="round"><path vector-effect="non-scaling-stroke" d="${trace}"/></svg>`;
     racine.style.setProperty(variable, `url("data:image/svg+xml,${encodeURIComponent(svg)}")`);
@@ -434,12 +467,16 @@ function remplirCarte(carte, projet) {
   const bande = document.createElement("div");
   h3.textContent = titre;
   bande.className = "carte-images";
-  bande.append(...projet.images.map((fichier, i) => creerMiniature(projet, fichier, `${titre}, `, i + 1)));
+  bande.append(...projet.images.map((fichier, i) => creerMiniature(projet, fichier, titre, i + 1)));
   carte.href = lienProjet(projet);
   carte.replaceChildren(h3, bande);
 }
 
-function creerMiniature(projet, fichier, prefixe, numero) {
+function libelleMedia(titre, video, numero) {
+  return `${titre}, ${video ? (langue === "en" ? "video" : "vidéo") : "image"} ${numero}`;
+}
+
+function creerMiniature(projet, fichier, titre, numero) {
   const image = affiche(fichier);
   const dimensions = miniatures[`${projet.id}/${image}`];
   const animee = estVideo(fichier) && dimensions && !sansAnimation.matches;
@@ -448,10 +485,10 @@ function creerMiniature(projet, fichier, prefixe, numero) {
 
   if (animee) {
     Object.assign(media, { muted: true, loop: true, playsInline: true, autoplay: true, poster: `figures/${projet.id}/petites/${image}` });
-    media.setAttribute("aria-label", `${prefixe}vidéo ${numero}`);
+    media.setAttribute("aria-label", libelleMedia(titre, true, numero));
   } else {
     Object.assign(media, { loading: "lazy", decoding: "async" });
-    media.dataset.alt = `${prefixe}image ${numero}`;
+    media.dataset.alt = libelleMedia(titre, false, numero);
   }
 
   if (dimensions) {
@@ -485,7 +522,8 @@ function ajusterImages() {
 
 
 function afficherTags() {
-  const categories = [...new Set(projets.flatMap(projet => projet.tags))].sort();
+  const categories = [...new Set(projets.flatMap(projet => projet.tags))]
+    .sort((a, b) => nomTag(a).localeCompare(nomTag(b), langue));
   const annees = [...new Set(projets.map(projet => projet.annee))]
     .sort((a, b) => b.replace(/\D/g, "") - a.replace(/\D/g, ""));
   const tags = [...categories, ...annees];
@@ -508,10 +546,6 @@ function afficherTags() {
   filtrer(tags.includes(tagActif) ? tagActif : null);
 }
 
-// Sur ordinateur, les tags sont affichés dans la partie « Tags », catégories sur une ligne et années
-// sur une autre. Sur tablette et téléphone, ou quand l'une des deux lignes ne tient plus, la partie
-// « Tags » disparaît : le bouton « filtres » apparaît à droite du titre « Projets » et, au clic,
-// affiche les tags dans la partie Projets, entre le bouton et les projets.
 function placerTags() {
   const liste = document.getElementById("liste-tags");
   const saut = liste?.querySelector(".saut-ligne");
@@ -602,27 +636,26 @@ function afficherProjet() {
   }));
 
   for (const champ of ["clients", "collaborations", "stages"]) {
-    const lignes = projet[champ] ?? [];
+    const lignes = texte(projet, champ) ?? [];
     document.getElementById(champ).hidden = !lignes.length;
-    document.getElementById(`${champ}-projet`).replaceChildren(...lignes.map(ligne => {
-      const element = document.createElement("li");
-      [ligne].flat().forEach((personne, i) => {
-        if (i) element.append(" + ");
-        element.append(personne.lien ? lienExterne(personne.lien, personne.nom) : personne.nom);
-      });
-      return element;
-    }));
+    document.getElementById(`${champ}-projet`).replaceChildren(...lignes.map(creerLigne));
   }
 
   const liens = [projet.lien ?? []].flat();
   document.getElementById("liens").hidden = !liens.length;
   document.getElementById("liens-projet").replaceChildren(...liens.map(adresse => {
     const element = document.createElement("li");
-    element.append(lienExterne(adresse, new URL(adresse).hostname.replace(/^www\./, "")));
+    element.append(creerLien(adresse, new URL(adresse).hostname.replace(/^www\./, "")));
     return element;
   }));
 
   if (!document.querySelector("#galerie > *")) afficherGalerie(projet);
+  document.querySelectorAll("#galerie > *").forEach((media, i) => {
+    const video = media instanceof HTMLVideoElement;
+    const libelle = libelleMedia(titre, video, i + 1);
+    if (video) media.setAttribute("aria-label", libelle);
+    else media.alt = libelle;
+  });
   afficherNavProjets(index);
   remplirCarte(document.querySelector("#autre-projet .carte-projet"), projets[(index + 1) % projets.length]);
   ajusterImages();
@@ -633,7 +666,7 @@ function definirMeta(selecteur, attribut, valeur) {
   if (element) element[attribut] = valeur;
 }
 
-function creerMediaGalerie(projet, fichier, numero) {
+function creerMediaGalerie(projet, fichier) {
   const video = estVideo(fichier);
   const media = document.createElement(video ? "video" : "img");
   const dimensions = miniatures[`${projet.id}/${affiche(fichier)}`];
@@ -652,10 +685,8 @@ function creerMediaGalerie(projet, fichier, numero) {
       controls: sansAnimation.matches,
       poster: `figures/${projet.id}/${affiche(fichier)}`,
     });
-    media.setAttribute("aria-label", `${projet.titre}, vidéo ${numero}`);
   } else {
     media.decoding = "async";
-    media.alt = `${projet.titre}, image ${numero}`;
   }
   media.src = `figures/${projet.id}/${fichier}`;
   return media;
@@ -665,7 +696,7 @@ function afficherGalerie(projet) {
   const galerie = document.getElementById("galerie");
   const carrousel = document.getElementById("carrousel");
   const rangee = document.getElementById("saucisses-galerie");
-  const medias = projet.images.map((fichier, i) => creerMediaGalerie(projet, fichier, i + 1));
+  const medias = projet.images.map(fichier => creerMediaGalerie(projet, fichier));
   galerie.replaceChildren(...medias);
   if (!medias.length) return;
 

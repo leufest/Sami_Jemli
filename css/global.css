@@ -90,8 +90,6 @@ video {
   font-size: 0;
 }
 
-/* surlignage dans la couleur du texte : fond = couleur du texte, texte en couleur 1
-   (texte en couleur 4 pour ce qui est déjà écrit en couleur 1, comme les boutons sélectionnés) */
 ::selection {
   background: var(--couleur-texte);
   color: var(--couleur-texte-selection, var(--couleur-1));
@@ -132,12 +130,6 @@ video {
     }
   }
 
-  &.bouton-defilement {
-    --plan-base: var(--plan-defilement);
-    outline: var(--trait) solid var(--couleur-4);
-    outline-offset: 0;
-  }
-
   &:is(.actif, .actuel, .arrivant, .actuelle) {
     --fond-bouton: var(--couleur-4);
     z-index: calc(var(--plan-base) + 1);
@@ -176,8 +168,6 @@ video {
   }
 }
 
-/* Bouton « Filtres » : remplace la partie « Tags » quand les tags ne tiennent plus sur deux lignes.
-   Ouvert, il déroule les tags en colonne sous lui et assombrit le reste de la page. */
 .filtres {
   position: relative;
   z-index: calc(var(--plan-titres) + 1);
@@ -312,7 +302,6 @@ header {
   }
 
   & .nav-projets {
-
     &:has(> .actuel, > .arrivant) {
       flex: 1;
     }
@@ -452,7 +441,25 @@ section:has(> h2) {
   grid-row: 1 / span 99;
 }
 
+@media (width <= 1080px) {
+  :where(section > *, .partie > *) {
+    grid-column: 1;
+  }
+
+  .partie > h2 {
+    grid-row: auto;
+  }
+
+  .partie:has(> .filtres:not([hidden])) > h2 {
+    grid-row: 1;
+    align-self: baseline;
+  }
+}
+
 .bouton.bouton-defilement {
+  --plan-base: var(--plan-defilement);
+  outline: var(--trait) solid var(--couleur-4);
+  outline-offset: 0;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -518,19 +525,4 @@ section:has(> h2) {
   height: 1em;
   background: currentColor;
   mask: var(--picto-fleche-bas) center / contain no-repeat;
-}
-
-@media (width <= 1080px) {
-  :where(section > *, .partie > *) {
-    grid-column: 1;
-  }
-
-  .partie:has(> .filtres:not([hidden])) > h2 {
-    grid-row: 1;
-    align-self: baseline;
-  }
-
-  :is(section, .partie) > h2 {
-    grid-row: auto;
-  }
 }

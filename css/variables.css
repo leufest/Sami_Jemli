@@ -47,12 +47,6 @@
 }
 
 
-@property --trait {
-  syntax: "<length>";
-  inherits: true;
-  initial-value: 2px;
-}
-
 :root {
   --couleur-1: rgb(255, 255, 255);
   --couleur-5: rgb(0, 0, 0);
@@ -60,9 +54,7 @@
   --couleur-2: rgb(85, 40, 181);
   --couleur-4: rgb(29, 167, 93);
 
-  --couleur-3: rgb(235, 235, 235);
   --couleur-6: rgb(245, 245, 245);
-
 
   --unite: max(6px, round(0.5vw, 1px));
 
@@ -108,8 +100,6 @@
 @media (700px < width <= 1080px) {
   :root {
     --unite: max(6px, round(0.7vw, 1px));
-
-    --barre-largeur: 0px;
   }
 }
 
@@ -117,7 +107,6 @@
   :root {
     --unite: max(6px, round(1vw, 1px));
 
-    --barre-largeur: 0px;
     --marge-gauche: var(--espace-moyen);
     --marge-droite: var(--espace-moyen);
   }
@@ -125,6 +114,7 @@
 
 @media (width <= 1080px) {
   :root {
+    --barre-largeur: 0px;
     --colonnes: 1;
     --titre-largeur: 0px;
   }

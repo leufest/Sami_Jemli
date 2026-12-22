@@ -36,7 +36,6 @@
   }
 }
 
-/* sur ordinateur, la grille de la partie n'a pas d'écart entre les lignes */
 @media (width > 1080px) {
   .filtres,
   .filtres + #liste-tags {

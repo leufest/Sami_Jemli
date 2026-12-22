@@ -1,0 +1,48 @@
+{
+  "presentation": {
+    "fr": "Designer Graphique, développeur web et illustrateur basé à Paris. J'adapte mes outils et techniques à chaque projet pour arriver à des résultats singuliers.",
+    "en": "Graphic designer, web developer and illustrator based in Paris. I adapt my tools and techniques to each project to achieve singular results."
+  },
+  "stages": [
+    [{ "nom": "Studio Kiösk", "lien": "https://studiokiosk.fr/" }, { "nom": "Benoît Montigné", "lien": "https://benoit-montigne.net/" }],
+    [{ "nom": "Studio Variable", "lien": "https://studio-variable.com/" }, { "nom": "Sarah Garcin", "lien": "https://sarahgarcin.com/" }]
+  ],
+  "formations": [
+    {
+      "fr": "Master & Licence de Design Graphique, École Nationale Supérieure des Arts Décoratifs Paris",
+      "en": "Master's & Bachelor's in Graphic Design, École Nationale Supérieure des Arts Décoratifs Paris"
+    },
+    {
+      "fr": "Erasmus, Paju Typography Institute",
+      "en": "Erasmus, Paju Typography Institute"
+    },
+    {
+      "fr": "Bachelor en Illustration, ESA Saint-Luc Bruxelles",
+      "en": "Bachelor in Illustration, ESA Saint-Luc Bruxelles"
+    }
+  ],
+  "contacts": [
+    {
+      "fr": "06 20 97 35 99",
+      "en": "Phone: +33 6 20 97 35 99"
+    },
+    [
+      { "fr": "", "en": "Email:" },
+      { "nom": "sami.jemli12345@gmail.com", "lien": "mailto:sami.jemli12345@gmail.com" }
+    ]
+  ],
+  "colophon": [
+    {
+      "fr": "Images : Sami Jemli, Béryl Libault",
+      "en": "Images: Sami Jemli, Béryl Libault"
+    },
+    {
+      "fr": "Conception site : Sami Jemli",
+      "en": "Website design: Sami Jemli"
+    },
+    {
+      "fr": "Typographie : Literata (The Literata Project Authors), SIL Open Font License",
+      "en": "Typeface: Literata (The Literata Project Authors), SIL Open Font License"
+    }
+  ]
+}

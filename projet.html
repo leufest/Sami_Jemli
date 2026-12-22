@@ -13,15 +13,17 @@
   <meta property="og:title" content="Sami Jemli - Projet">
   <meta property="og:description" content="Portfolio de Sami Jemli. Son travail couvre les domaines d'identité, web, édition, illustration et didactique.">
   <meta property="og:url" content="https://leufest.github.io/Sami_Jemli/projet.html">
-  <meta property="og:image" content="https://leufest.github.io/Sami_Jemli/icone.png">
+  <meta property="og:image" content="https://leufest.github.io/Sami_Jemli/figures/icone.png">
   <meta name="twitter:card" content="summary">
-  <link rel="icon" href="icone.png" type="image/png">
+  <link rel="icon" href="figures/icone.png" type="image/png">
+  <link rel="preload" href="fonts/literata-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/literata-latin-wght-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/global.css">
   <link rel="stylesheet" href="css/projet.css">
   <link rel="stylesheet" href="css/espacements.css">
-  <link rel="preload" href="projets.json" as="fetch" crossorigin>
-  <link rel="preload" href="figures/miniatures.json" as="fetch" crossorigin>
+  <link rel="preload" href="textes/projets.json" as="fetch" crossorigin>
+  <link rel="preload" href="textes/miniatures.json" as="fetch" crossorigin>
   <script type="module" src="js/main.js"></script>
 </head>
 <body>
@@ -59,27 +61,27 @@
 
       <div class="partie" id="partie-description">
         <h2>Description</h2>
-        <p class="texte" id="description"></p>
+        <p id="description"></p>
       </div>
 
       <div class="partie" id="liens" hidden>
         <h2 data-en="Link">Lien</h2>
-        <ul class="texte" id="liens-projet"></ul>
+        <ul id="liens-projet"></ul>
       </div>
 
       <div class="partie" id="clients" hidden>
         <h2>Client</h2>
-        <ul class="texte" id="clients-projet"></ul>
+        <ul id="clients-projet"></ul>
       </div>
 
       <div class="partie" id="collaborations" hidden>
         <h2>Collaboration</h2>
-        <ul class="texte" id="collaborations-projet"></ul>
+        <ul id="collaborations-projet"></ul>
       </div>
 
       <div class="partie" id="stages" hidden>
         <h2 data-en="Internship">Stage</h2>
-        <ul class="texte" id="stages-projet"></ul>
+        <ul id="stages-projet"></ul>
       </div>
     </section>
 

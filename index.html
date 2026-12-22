@@ -13,7 +13,7 @@
   <meta property="og:title" content="Sami Jemli">
   <meta property="og:description" content="Web, identité, édition, illustration, didactique.">
   <meta property="og:url" content="https://leufest.github.io/Sami_Jemli/">
-  <meta property="og:image" content="https://leufest.github.io/Sami_Jemli/icone.png">
+  <meta property="og:image" content="https://leufest.github.io/Sami_Jemli/figures/icone.png">
   <meta name="twitter:card" content="summary">
   <script type="application/ld+json">
     {
@@ -44,12 +44,15 @@
       ]
     }
   </script>
-  <link rel="icon" href="icone.png" type="image/png">
+  <link rel="icon" href="figures/icone.png" type="image/png">
+  <link rel="preload" href="fonts/literata-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/literata-latin-wght-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/global.css">
   <link rel="stylesheet" href="css/espacements.css">
-  <link rel="preload" href="projets.json" as="fetch" crossorigin>
-  <link rel="preload" href="figures/miniatures.json" as="fetch" crossorigin>
+  <link rel="preload" href="textes/textes.json" as="fetch" crossorigin>
+  <link rel="preload" href="textes/projets.json" as="fetch" crossorigin>
+  <link rel="preload" href="textes/miniatures.json" as="fetch" crossorigin>
   <script type="module" src="js/main.js"></script>
 </head>
 <body>
@@ -70,7 +73,7 @@
       <h1 class="visuellement-cache" data-en="Sami Jemli, graphic designer in Paris">Sami Jemli, graphiste à Paris</h1>
       <div class="partie" id="presentation">
         <h2 data-en="About">Présentation</h2>
-        <p class="texte" data-en="My name is Sami Jemli, I am based in Paris. I adapt my tools and techniques to each project to achieve singular results.">Designer Graphique, dévelopeur web et illustrateur basé à Paris. J'adapte mes outils et mes techniques à chaque projet pour arriver à des résultats singuliers.</p>
+        <p data-texte="presentation"></p>
       </div>
 
       <div class="partie" id="tags">
