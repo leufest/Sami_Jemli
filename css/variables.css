@@ -57,11 +57,11 @@
   --couleur-1: rgb(255, 255, 255);
   --couleur-5: rgb(0, 0, 0);
 
-  --couleur-2: rgb(108, 108, 10);
-  --couleur-4: rgb(85, 40, 181);
+  --couleur-2: rgb(85, 40, 181);
+  --couleur-4: rgb(29, 167, 93);
 
-  --couleur-3: rgb(225, 225, 225);
-  --couleur-6: rgb(240, 240, 240);
+  --couleur-3: rgb(235, 235, 235);
+  --couleur-6: rgb(245, 245, 245);
 
 
   --unite: max(6px, round(0.5vw, 1px));
@@ -78,7 +78,7 @@
   --texte-taille-grande: calc(var(--interligne-grand) * 0.9);
 
   --arrondi: calc(var(--unite) * 2);
-  --trait: max(2px, round(down, var(--unite) / 4, 1px));
+  --trait: 2px;
 
   --barre-largeur: var(--espace-petit);
   --marge-gauche: calc(var(--espace-moyen) + var(--espace-petit));

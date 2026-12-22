@@ -40,7 +40,10 @@ addEventListener("resize", uneFoisParImage(() => {
   dessinerPictos();
   mesurerTitresProjets();
 }));
-if (listeProjets) new ResizeObserver(placerSautTags).observe(document.getElementById("liste-tags"));
+if (listeProjets) {
+  new ResizeObserver(placerTags).observe(listeProjets);
+  initialiserFiltres();
+}
 
 try {
   [projets, miniatures] = await Promise.all([
@@ -52,7 +55,13 @@ try {
     if (projet.en?.annee) TAGS_EN[projet.annee] = projet.en.annee;
   }
   afficherPage();
-  if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
+  // arrivée depuis un tag d'une page projet : si les tags sont rangés dans « filtres », les afficher
+  if (listeProjets && tagActif !== null && !document.getElementById("filtres").hidden) ouvrirFiltres(true);
+  if (location.hash) {
+    let cible = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (cible?.hidden) cible = document.getElementById("projets");
+    cible?.scrollIntoView();
+  }
 } catch (erreur) {
   console.error("Impossible de charger les projets :", erreur);
 }
@@ -185,7 +194,8 @@ function accorderTitres() {
   for (const titre of document.querySelectorAll(".partie > h2")) {
     titre.dataset.fr ??= titre.textContent;
     const pluriel = titre.dataset[langue] ?? titre.dataset.fr;
-    const liste = titre.nextElementSibling;
+    let liste = titre.nextElementSibling;
+    while (liste?.matches(".filtres, .filtres + .liste-tags")) liste = liste.nextElementSibling;
     const seul = !liste?.nextElementSibling
       && liste?.matches("ul, .liste-tags, .cartes")
       && [...liste.children].filter(element => !element.hidden).length === 1;
@@ -493,19 +503,58 @@ function afficherTags() {
   saut.className = "saut-ligne";
   boutons.splice(categories.length, 0, saut);
   document.getElementById("liste-tags").replaceChildren(...boutons);
-  placerSautTags();
+  placerTags();
 
   filtrer(tags.includes(tagActif) ? tagActif : null);
 }
 
-function placerSautTags() {
-  const saut = document.querySelector("#liste-tags > .saut-ligne");
+// Sur ordinateur, les tags sont affichés dans la partie « Tags », catégories sur une ligne et années
+// sur une autre. Sur tablette et téléphone, ou quand l'une des deux lignes ne tient plus, la partie
+// « Tags » disparaît : le bouton « filtres » apparaît à droite du titre « Projets » et, au clic,
+// affiche les tags dans la partie Projets, entre le bouton et les projets.
+function placerTags() {
+  const liste = document.getElementById("liste-tags");
+  const saut = liste?.querySelector(".saut-ligne");
   if (!saut) return;
+  const partieTags = document.getElementById("tags");
+  const filtres = document.getElementById("filtres");
+
+  partieTags.hidden = false;
+  partieTags.append(liste);
   const surUneLigne = boutons => new Set(boutons.map(bouton => bouton.offsetTop)).size <= 1;
-  const tous = [...saut.parentElement.children];
+  const tous = [...liste.children];
   const position = tous.indexOf(saut);
   saut.hidden = false;
-  saut.hidden = !(surUneLigne(tous.slice(0, position)) && surUneLigne(tous.slice(position + 1)));
+  const replie = ecranEmpile.matches || !(surUneLigne(tous.slice(0, position)) && surUneLigne(tous.slice(position + 1)));
+  saut.hidden = replie;
+
+  partieTags.hidden = replie;
+  filtres.hidden = !replie;
+  if (replie) filtres.after(liste);
+  else ouvrirFiltres(false);
+}
+
+function initialiserFiltres() {
+  const bouton = document.getElementById("bouton-filtres");
+  bouton.addEventListener("click", () => ouvrirFiltres(bouton.getAttribute("aria-expanded") !== "true"));
+  document.addEventListener("keydown", evenement => {
+    if (evenement.key !== "Escape" || bouton.getAttribute("aria-expanded") !== "true") return;
+    ouvrirFiltres(false);
+    bouton.focus();
+  });
+}
+
+function ouvrirFiltres(ouvert) {
+  const filtres = document.getElementById("filtres");
+  if (!filtres) return;
+  filtres.classList.toggle("ouvert", ouvert);
+  document.getElementById("bouton-filtres").setAttribute("aria-expanded", ouvert);
+  marquerBoutonFiltres();
+}
+
+function marquerBoutonFiltres() {
+  const bouton = document.getElementById("bouton-filtres");
+  bouton?.classList.toggle("actif", bouton.getAttribute("aria-expanded") === "true");
 }
 
 function filtrer(tag) {
@@ -523,6 +572,7 @@ function filtrer(tag) {
     });
   }
   for (const bouton of document.querySelectorAll("#liste-tags > .bouton")) bouton.classList.toggle("actif", bouton.dataset.tag === tag);
+  marquerBoutonFiltres();
   ajusterImagesBientot();
   accorderTitres();
 }

@@ -9,7 +9,7 @@
   margin-top: var(--espace-petit);
 }
 
-:where(header, .liste-tags) .bouton,
+:where(header, .liste-tags, .filtres) .bouton,
 .bouton-defilement {
   padding: var(--espace-mini) var(--espace-petit);
 }
@@ -24,6 +24,23 @@
 
   &:has(> .saut-ligne[hidden]) {
     column-gap: var(--espace-petit);
+  }
+
+  .filtres + & {
+    gap: var(--espace-petit);
+    margin-bottom: 0;
+
+    & > .bouton {
+      margin-bottom: 0;
+    }
+  }
+}
+
+/* sur ordinateur, la grille de la partie n'a pas d'écart entre les lignes */
+@media (width > 1080px) {
+  .filtres,
+  .filtres + #liste-tags {
+    margin-bottom: var(--espace-moyen);
   }
 }
 

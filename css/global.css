@@ -33,7 +33,8 @@ body {
   font-family: "Literata", Georgia, serif;
   font-size: var(--texte-taille-petite);
   line-height: var(--interligne-petit);
-  color: var(--couleur-2);
+  --couleur-texte: var(--couleur-2);
+  color: var(--couleur-texte);
   background: var(--couleur-1);
 }
 
@@ -55,8 +56,13 @@ h2 {
 }
 
 a {
-  color: var(--couleur-4);
+  --couleur-texte: var(--couleur-4);
+  color: var(--couleur-texte);
   text-decoration: none;
+}
+
+a:is([target="_blank"], [href^="mailto:"]) {
+  --couleur-texte: var(--couleur-2);
 }
 
 a:not(.bouton, .carte-projet) {
@@ -84,10 +90,11 @@ video {
   font-size: 0;
 }
 
+/* surlignage dans la couleur du texte : fond = couleur du texte, texte en couleur 1
+   (texte en couleur 4 pour ce qui est déjà écrit en couleur 1, comme les boutons sélectionnés) */
 ::selection {
-  background: var(--couleur-4);
-  color: var(--couleur-1);
-  text-shadow: 0 0 var(--unite) var(--couleur-1);
+  background: var(--couleur-texte);
+  color: var(--couleur-texte-selection, var(--couleur-1));
 }
 
 
@@ -98,17 +105,18 @@ video {
   white-space: nowrap;
 }
 
-:is(header .bouton, .liste-tags > .bouton, .bouton-defilement, .saucisse) {
+:is(header .bouton, .liste-tags > .bouton, .filtres > .bouton, .bouton-defilement, .saucisse) {
   --fond-bouton: var(--couleur-1);
   --plan-base: var(--plan-boutons);
   position: relative;
   z-index: calc(var(--plan-base) + 4);
   background: var(--fond-bouton);
-  color: var(--couleur-4);
+  --couleur-texte: var(--couleur-4);
+  color: var(--couleur-texte);
   outline: var(--trait) solid var(--fond-bouton);
   outline-offset: calc(var(--trait) / -2);
 
-  &:is(header *, .liste-tags > *, .saucisse) {
+  &:is(header *, .liste-tags > *, .filtres > *, .saucisse) {
     --plan-base: -4;
     z-index: auto;
     outline: none;
@@ -133,7 +141,9 @@ video {
   &:is(.actif, .actuel, .arrivant, .actuelle) {
     --fond-bouton: var(--couleur-4);
     z-index: calc(var(--plan-base) + 1);
-    color: var(--couleur-1);
+    --couleur-texte: var(--couleur-1);
+    --couleur-texte-selection: var(--couleur-4);
+    color: var(--couleur-texte);
     box-shadow: var(--ombre-halo);
 
     &:is(header *) {
@@ -166,6 +176,21 @@ video {
   }
 }
 
+/* Bouton « Filtres » : remplace la partie « Tags » quand les tags ne tiennent plus sur deux lignes.
+   Ouvert, il déroule les tags en colonne sous lui et assombrit le reste de la page. */
+.filtres {
+  position: relative;
+  z-index: calc(var(--plan-titres) + 1);
+  grid-row: 1;
+  justify-self: end;
+  align-self: baseline;
+  isolation: isolate;
+
+  &:not(.ouvert) + .liste-tags {
+    display: none;
+  }
+}
+
 
 .cartes {
   display: grid;
@@ -185,12 +210,13 @@ video {
   border-radius: var(--arrondi);
   outline: var(--trait) solid var(--couleur-4);
   background: var(--couleur-1);
-  color: var(--couleur-4);
+  --couleur-texte: var(--couleur-4);
+  color: var(--couleur-texte);
   overflow-wrap: anywhere;
   z-index: calc(var(--plan-boutons) + 4);
 
   &.apparition {
-    animation: apparition 0s calc((var(--rang) + 1) * 0.1s) both;
+    animation: apparition 0s calc((var(--rang) + 1) * 0.15s) both;
   }
 
   @media (width > 1080px) {
@@ -335,7 +361,8 @@ header {
     grid-area: 1 / 1;
     outline: var(--trait) solid var(--couleur-4);
     background: var(--couleur-1);
-    color: var(--couleur-4);
+    --couleur-texte: var(--couleur-4);
+    color: var(--couleur-texte);
     line-height: calc(var(--header-hauteur) - var(--espace-mini) * 2);
     white-space: nowrap;
 
@@ -371,7 +398,7 @@ header {
 main {
   display: flex;
   flex-direction: column;
-  background-color: var(--couleur-3);
+  background-color: var(--couleur-6);
   background-image: linear-gradient(var(--couleur-2), var(--couleur-2));
   background-size: 100% var(--bandeau-hauteur);
   background-repeat: no-repeat;
@@ -395,15 +422,15 @@ section:has(> h2) {
   align-content: start;
 }
 
-.partie,
-section:has(> h2),
-#titre-projet {
-  background: var(--couleur-3);
+.partie:not(:nth-child(1 of .partie:not([hidden]))),
+#autre-projet {
+  border-top: var(--trait) solid var(--couleur-2);
 }
 
-.partie:nth-child(odd of .partie:not([hidden])),
-main:has(> #projet > .partie:nth-last-child(1 of .partie:not([hidden])):nth-child(even of .partie:not([hidden]))) > #autre-projet {
-  background: var(--couleur-6);
+@media (width <= 1080px) {
+  #titre-projet + .partie {
+    border-top: var(--trait) solid var(--couleur-2);
+  }
 }
 
 :where(section > *, .partie > *) {
@@ -496,6 +523,11 @@ main:has(> #projet > .partie:nth-last-child(1 of .partie:not([hidden])):nth-chil
 @media (width <= 1080px) {
   :where(section > *, .partie > *) {
     grid-column: 1;
+  }
+
+  .partie:has(> .filtres:not([hidden])) > h2 {
+    grid-row: 1;
+    align-self: baseline;
   }
 
   :is(section, .partie) > h2 {
