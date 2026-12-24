@@ -45,6 +45,7 @@
     align-items: stretch;
     min-height: 0;
     overflow-x: auto;
+    cursor: e-resize;
     overscroll-behavior-x: contain;
 
     & :is(img, video) {
@@ -58,14 +59,6 @@
       &[style*="--proportion"] {
         height: 100%;
       }
-    }
-
-    &.vers-gauche {
-      cursor: w-resize;
-    }
-
-    &.vers-droite {
-      cursor: e-resize;
     }
   }
 

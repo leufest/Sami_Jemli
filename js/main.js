@@ -701,16 +701,12 @@ function afficherGalerie(projet) {
   if (!medias.length) return;
 
   let arrets = null;
-  let cadre = null;
   let intacte = true;
   let allumee = -1;
-  let sensAffiche = 0;
 
   const oublierMesures = () => {
     arrets = null;
-    cadre = null;
   };
-  const mesurerCadre = () => (cadre ??= galerie.getBoundingClientRect());
   const mesurerArrets = () => {
     if (arrets) return arrets;
     const course = Math.max(0, galerie.scrollWidth - galerie.clientWidth);
@@ -768,23 +764,10 @@ function afficherGalerie(projet) {
     if (intacte) galerie.scrollLeft = gauche - margeGauche;
   });
 
-  const sensDuPointeur = evenement => {
-    const { left, width } = mesurerCadre();
-    return evenement.clientX < left + width / 2 ? -1 : 1;
-  };
-
   galerie.addEventListener("scroll", allumerSaucisse, { passive: true });
-  addEventListener("scroll", () => { cadre = null; }, { passive: true });
-  galerie.addEventListener("click", evenement => {
-    if (ecranCarrousel.matches) allerA((rangActuel() + sensDuPointeur(evenement) + medias.length) % medias.length);
+  galerie.addEventListener("click", () => {
+    if (ecranCarrousel.matches) allerA((rangActuel() + 1) % medias.length);
   });
-  galerie.addEventListener("pointermove", evenement => {
-    const sens = sensDuPointeur(evenement);
-    if (sens === sensAffiche) return;
-    sensAffiche = sens;
-    galerie.classList.toggle("vers-gauche", sens < 0);
-    galerie.classList.toggle("vers-droite", sens > 0);
-  }, { passive: true });
   for (const type of ["wheel", "touchstart", "keydown"]) {
     galerie.addEventListener(type, () => { intacte = false; }, { passive: true, once: true });
   }
