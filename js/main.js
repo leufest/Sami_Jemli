@@ -1,4 +1,4 @@
-const ADRESSE_SITE = "https://leufest.github.io/Sami_Jemli/";
+const ADRESSE_SITE = "https://samijemli.fr/";
 const PAGE_PROJET = "projet.html";
 const PICTOS = {
   "--picto-fleche": "M2 8h12M9 3l5 5-5 5",
