@@ -388,16 +388,10 @@ header {
 main {
   display: flex;
   flex-direction: column;
-  background-color: var(--couleur-6);
-  background-image: linear-gradient(var(--couleur-2), var(--couleur-2));
-  background-size: 100% var(--bandeau-hauteur);
-  background-repeat: no-repeat;
-
-  &::after {
-    content: "";
-    height: var(--bandeau-hauteur);
-    background: var(--couleur-2);
-  }
+  background:
+    linear-gradient(var(--couleur-2), var(--couleur-6)) top / 100% var(--bandeau-hauteur) no-repeat,
+    linear-gradient(var(--couleur-6), var(--couleur-2)) bottom / 100% var(--bandeau-hauteur) no-repeat,
+    var(--couleur-6);
 }
 
 section:has(> .partie) {
