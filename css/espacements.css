@@ -93,7 +93,8 @@ header {
 
 
 main {
-  padding-block: var(--bandeau-hauteur);
+  padding-top: var(--bandeau-hauteur);
+  padding-bottom: calc(var(--bandeau-hauteur) - var(--espace-moyen));
 }
 
 section,

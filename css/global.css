@@ -388,10 +388,7 @@ header {
 main {
   display: flex;
   flex-direction: column;
-  background:
-    linear-gradient(var(--couleur-2), var(--couleur-6)) top / 100% var(--bandeau-hauteur) no-repeat,
-    linear-gradient(var(--couleur-6), var(--couleur-2)) bottom / 100% var(--bandeau-hauteur) no-repeat,
-    var(--couleur-6);
+  background: var(--couleur-6);
 }
 
 section:has(> .partie) {
@@ -421,10 +418,6 @@ section:has(> h2) {
   grid-column: 2 / -1;
 }
 
-:where(.partie:not(:has(> .liste-tags, > #carrousel, > .cartes)) > *) {
-  grid-column: 2 / -2;
-}
-
 :is(section, .partie) > h2 {
   position: relative;
   z-index: var(--plan-titres);
@@ -434,6 +427,11 @@ section:has(> h2) {
 
 .partie > h2 {
   grid-row: 1 / span 99;
+}
+
+#presentation > p {
+  font-size: var(--texte-taille-grande);
+  line-height: var(--interligne-grand);
 }
 
 @media (width <= 1080px) {

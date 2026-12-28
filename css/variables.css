@@ -67,7 +67,7 @@
   --texte-taille-petite: calc(var(--interligne-petit) * 0.75);
 
   --interligne-grand: calc(var(--unite) * 6);
-  --texte-taille-grande: calc(var(--interligne-grand) * 0.9);
+  --texte-taille-grande: calc(var(--interligne-grand) * 0.80);
 
   --arrondi: calc(var(--unite) * 2);
   --trait: 2px;
