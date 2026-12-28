@@ -1,0 +1,4 @@
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^www\. [NC,OR]
+RewriteCond %{SERVER_PORT} 80
+RewriteRule ^ https://samijemli.fr%{REQUEST_URI} [L,R=301]
