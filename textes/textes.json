@@ -1,11 +1,12 @@
 {
   "presentation": {
-    "fr": "Designer Graphique, développeur web et illustrateur basé à Paris. J'adapte mes outils et techniques à chaque projet pour arriver à des résultats singuliers.",
+    "fr": "Designer graphique, développeur web et illustrateur basé à Paris. J'adapte mes outils et techniques à chaque projet pour arriver à des résultats singuliers.",
     "en": "Graphic designer, web developer and illustrator based in Paris. I adapt my tools and techniques to each project to achieve singular results."
   },
   "stages": [
     [{ "nom": "Studio Kiösk", "lien": "https://studiokiosk.fr/" }, { "nom": "Benoît Montigné", "lien": "https://benoit-montigne.net/" }],
-    [{ "nom": "Studio Variable", "lien": "https://studio-variable.com/" }, { "nom": "Sarah Garcin", "lien": "https://sarahgarcin.com/" }]
+    [{ "nom": "Studio Variable", "lien": "https://studio-variable.com/" }, { "nom": "Sarah Garcin", "lien": "https://sarahgarcin.com/" }],
+    [{ "nom": "Studio H" }]
   ],
   "formations": [
     {
